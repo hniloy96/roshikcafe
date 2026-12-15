@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roshik Cafe | Cozy coffee and fresh bakes</title>
+  <meta name="description" content="Roshik Cafe: a small, cozy neighbourhood cafe. Good coffee, fresh bakes and a warm welcome.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">
+        <!-- Logo: drop the file in images/logo.png -->
+        <img src="images/logo.png" alt="Roshik Cafe logo" onerror="this.style.display='none'">
+        <span>Roshik Cafe</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="muted">Welcome to</p>
+          <h1>Roshik Cafe</h1>
+          <p>A small, cozy corner for good coffee, fresh bakes and slow conversations. [Replace with your own tagline.]</p>
+          <div class="actions">
+            <a class="btn" href="menu.html">See the menu</a>
+            <a class="btn outline" href="about.html#visit">Find us</a>
+          </div>
+        </div>
+        <!-- Replace with: <img class="rounded" src="images/hero.jpg" alt="Inside Roshik Cafe"> -->
+        <div class="img-slot">Hero photo<br>images/hero.jpg</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="center">A few favourites</h2>
+        <p class="center muted">[Short line about what you love to serve.]</p>
+        <div class="grid-3" style="margin-top:2rem">
+          <article class="card">
+            <div class="img-slot">images/favourite-1.jpg</div>
+            <div class="body"><h3>[Signature drink]</h3><p class="muted">[One line description]</p></div>
+          </article>
+          <article class="card">
+            <div class="img-slot">images/favourite-2.jpg</div>
+            <div class="body"><h3>[House bake]</h3><p class="muted">[One line description]</p></div>
+          </article>
+          <article class="card">
+            <div class="img-slot">images/favourite-3.jpg</div>
+            <div class="body"><h3>[Light bite]</h3><p class="muted">[One line description]</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container two-col">
+        <div>
+          <h2>Come say hello</h2>
+          <p>[Street address], [City]<br>Open daily [8am to 8pm]</p>
+          <a class="btn" href="about.html#visit">Get directions</a>
+        </div>
+        <div class="img-slot" style="color:var(--espresso)">Storefront photo<br>images/storefront.jpg</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong>Roshik Cafe</strong><br>[Street address], [City]</div>
+      <div>Open daily [8am to 8pm]<br><a href="tel:+000000000">[Phone number]</a></div>
+      <div>&copy; <span id="y"></span> Roshik Cafe</div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

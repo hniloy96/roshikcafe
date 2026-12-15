@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Roshik Cafe</title>
+  <meta name="description" content="Roshik Cafe: a small, cozy neighbourhood cafe. Good coffee, fresh bakes and a warm welcome.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">
+        <!-- Logo: drop the file in images/logo.png -->
+        <img src="images/logo.png" alt="Roshik Cafe logo" onerror="this.style.display='none'">
+        <span>Roshik Cafe</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html" aria-current="page">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <h1>Our story</h1>
+          <p>[How Roshik Cafe started, who runs it, and what makes it special. A few warm, personal sentences work best.]</p>
+          <p>[What "Roshik" means to you, or the feeling you want guests to leave with.]</p>
+        </div>
+        <!-- Replace with: <img class="rounded" src="images/owner.jpg" alt="..."> -->
+        <div class="img-slot" style="min-height:360px">Owner or interior photo<br>images/about.jpg</div>
+      </div>
+    </section>
+
+    <section class="section" id="visit" style="padding-top:0">
+      <div class="container two-col">
+        <div>
+          <h2>Visit us</h2>
+          <ul class="info-list">
+            <li><strong>Address</strong> [Street address], [City]</li>
+            <li><strong>Hours</strong> [Mon to Sun, 8am to 8pm]</li>
+            <li><strong>Phone</strong> <a href="tel:+000000000">[Phone number]</a></li>
+            <li><strong>Email</strong> <a href="mailto:hello@roshikcafe.com">hello@roshikcafe.com</a></li>
+          </ul>
+          <p style="margin-top:1.5rem"><a class="btn" href="https://maps.google.com/?q=Roshik+Cafe" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        </div>
+        <div class="map-wrap">
+          <!-- Map placeholder: replace the src with the cafe's Google Maps embed link
+               (Google Maps > Share > Embed a map > copy the src="..." value). -->
+          <iframe title="Map to Roshik Cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Roshik+Cafe&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong>Roshik Cafe</strong><br>[Street address], [City]</div>
+      <div>Open daily [8am to 8pm]<br><a href="tel:+000000000">[Phone number]</a></div>
+      <div>&copy; <span id="y"></span> Roshik Cafe</div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
