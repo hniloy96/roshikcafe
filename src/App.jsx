@@ -140,9 +140,18 @@ export default function App() {
   const signMask = `radial-gradient(circle calc(var(--w) * ${SIGN.r / 100}) at ${SIGN.x}% ${SIGN.y}%, #000 92%, transparent 100%)`
   const titled = phase === 'title'
 
+  // phones: tuck the nav away while scrolling down so it never sits on the text; bring it back on any scroll up
+  const [navHidden, setNavHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const on = () => { const y = window.scrollY; if (Math.abs(y - last) > 6) { setNavHidden(y > last && y > 120 && innerWidth < 700); last = y } }
+    addEventListener('scroll', on, { passive: true })
+    return () => removeEventListener('scroll', on)
+  }, [])
+
   return (
     <div className={night ? 'night' : 'day'}>
-    <div className="home">
+    <div className={after('reveal') ? 'home revealed' : 'home'}>
       {/* the storefront: a box at the image's shape that covers the screen, centred on the shop */}
       <div className="scene" style={{ '--aspect': ASPECT }}>
         <motion.div
@@ -211,7 +220,7 @@ export default function App() {
     )}
 
       {titled && (
-        <motion.nav className="site-nav" aria-label="Main" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+        <motion.nav className={navHidden ? 'site-nav tucked' : 'site-nav'} aria-label="Main" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 1 }}>
           {NAV.map(([id, label]) => (
             <a key={id} href={'#' + id} onClick={(e) => go(e, id)} aria-current={active === id ? 'true' : undefined}>{label}</a>

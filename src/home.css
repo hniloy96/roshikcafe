@@ -287,14 +287,30 @@ html, body { background: #1a0a04; overscroll-behavior: none; }
 .home { height: 100vh; height: 100lvh; inset: 0 0 auto; }
 .scene { --w: max(100vw, calc(100lvh * var(--aspect))); }
 
-/* portrait phones: show much more of the shop, over a blurred copy that fills the rest of the screen */
+/* portrait phones: show much more of the shop; above and below it the photo fades softly into its own sky and street colours */
 @media (orientation: portrait) and (max-width: 820px) {
-  .home::before { content: ''; position: absolute; inset: -6%; background: url(/images/storefront-day.webp) center / cover;
-    filter: blur(18px) brightness(.55); }
-  .night .home::before { background-image: url(/images/storefront-night.webp); }
+  .home::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease;
+    background: linear-gradient(#b3aca5 0 35%, #987f6e 65% 100%); }
+  .night .home::before { background: linear-gradient(#15171b 0 35%, #4a2c16 65% 100%); }
+  .home.revealed::before { opacity: 1; }
   .scene { --w: min(calc(100lvh * var(--aspect)), 200vw); top: 46%;
-    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+    --fade: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+    mask-image: var(--fade); -webkit-mask-image: var(--fade); }
   .polaroid-wrap.right { right: 0; }
+}
+/* phone menu: narrower posters with roomier insides */
+@media (max-width: 640px) {
+  .posters { width: 88%; row-gap: 5.5rem; }
+  .poster { padding: 1rem 1.15rem .85rem; }
+  .poster h3 { padding-right: 5rem; }
+  .poster h3 span { font-size: 1.6rem; }
+  .poster li { font-size: .9rem; gap: .4rem; }
+  .poster li em { font-size: .66rem; margin-left: .3rem; }
+  .polaroid-wrap { width: 92px; top: -70px; }
+  .polaroid figcaption { font-size: .8rem; white-space: nowrap; }
+  .combos { width: 88%; margin-inline: auto; }
+  .site-nav { transition: translate .35s ease, opacity .35s; }
+  .site-nav.tucked { translate: 0 calc(-100% - 2rem); opacity: 0; pointer-events: none; }
 }
 @media (max-width: 640px) {
   .title { padding-top: calc(4.5rem + env(safe-area-inset-top)); box-sizing: border-box; }
