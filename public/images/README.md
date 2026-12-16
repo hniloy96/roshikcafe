@@ -1,7 +1,6 @@
 # Images
 
-The storefront scene's images are listed in `src/scene.config.js` (day art, night art, logo).
-Day and night art must have the same size and camera angle; after swapping, adjust the sign
-and wall positions in that file if the shop sits differently in the new picture.
-
-`hero.jpg`, `storefront-2.jpg`, `hall.jpg` are spare photos not used by the scene yet.
+- `storefront-{day,night}.{webp,jpg}`: wide storefront photos (computers, landscape).
+- `storefront-{day,night}-phone.{webp,jpg}`: tall versions for upright phones (same shop, sky and road added).
+  If you swap these, update the sign position (`SIGN` / `SIGN_PHONE`) in `src/App.jsx`.
+- `food/`: menu photos (credits in `food/CREDITS.md`); `about/`: About Us photo; `logo-256.png`: logo and tab icon.
