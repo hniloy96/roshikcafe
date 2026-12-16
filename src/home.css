@@ -1,8 +1,8 @@
 /* Home page intro. Shared page styles (fonts, colours) come from public/css/style.css. */
-body.scene-page { overflow: hidden; margin: 0; }
+body.scene-page { margin: 0; }
 
 .home { position: fixed; inset: 0; overflow: hidden; background: #fff; }
-.home.night { background: #000; }
+.night .home { background: #000; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Covers the screen at the image's shape, so the sign's % position lines up with the picture. */
@@ -40,7 +40,7 @@ body.scene-page { overflow: hidden; margin: 0; }
 
 /* Title over the blurred storefront, lettered like the logo */
 .title {
-  position: absolute; inset: 0; margin: 0; z-index: 5;
+  position: relative; height: 100svh; margin: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   line-height: .9; pointer-events: none;
 }
@@ -64,7 +64,7 @@ body.scene-page { overflow: hidden; margin: 0; }
 
 /* Day/night toggle, top right */
 .theme-toggle {
-  position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 6;
+  position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 20;
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .35); background: rgba(20, 12, 6, .35); color: #fff;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
@@ -74,3 +74,46 @@ body.scene-page { overflow: hidden; margin: 0; }
 .theme-toggle:focus-visible { outline: 2px solid #f7cf1a; outline-offset: 3px; }
 .theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .day .theme-toggle svg path { fill: currentColor; stroke: none; }
+.title-inner { display: flex; flex-direction: column; align-items: center; }
+
+/* The page that scrolls over the fixed, blurred storefront */
+.page { position: relative; z-index: 1; }
+
+/* Mute button: same look as the theme toggle, bottom right */
+.theme-toggle, .mute {
+  position: fixed; z-index: 20; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(20, 12, 6, .35); color: #fff;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .3s, transform .2s;
+}
+.mute { bottom: max(1rem, env(safe-area-inset-bottom)); right: 1rem; }
+.mute:hover { background: rgba(20, 12, 6, .55); transform: scale(1.06); }
+.mute:focus-visible { outline: 2px solid #f7cf1a; outline-offset: 3px; }
+.mute svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mute svg path:first-child { fill: currentColor; }
+
+/* "Tap to enter" under the full chai glass */
+.enter {
+  margin-top: .25rem; padding: .55rem 1.3rem; border-radius: 999px; cursor: pointer;
+  font: 600 .95rem var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  background: transparent; color: #8a5226; border: 1.5px solid #c98b4e;
+  animation: breathe 2s ease-in-out infinite;
+}
+.night .enter { color: #ecd0a0; border-color: #ecd0a0; }
+.enter:hover, .enter:focus-visible { background: #c98b4e; color: #fff; outline: none; }
+@keyframes breathe { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+/* Menu on a glass panel over the background */
+.menu { width: min(1000px, 100% - 2rem); margin: 0 auto 6rem; padding: 2.5rem clamp(1rem, 4vw, 3rem) 3rem; border-radius: 24px;
+  background: rgba(255, 250, 242, .82); color: #3b2a20;
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
+.night .menu { background: rgba(24, 14, 8, .72); color: #f6ead8; }
+.menu h2 { text-align: center; margin: 0 0 1.75rem; font: 700 clamp(2.4rem, 6vw, 3.6rem) Atma, "Baloo Da 2", sans-serif; color: #ec4a1c; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem 3rem; }
+.menu-card h3 { margin: 0 0 .75rem; font: 800 1.35rem "Baloo Da 2", sans-serif; color: #c98b1e; letter-spacing: .02em; }
+.night .menu-card h3 { color: #f7cf1a; }
+.menu-card ul { list-style: none; margin: 0; padding: 0; }
+.menu-card li { display: flex; align-items: baseline; gap: .5rem; padding: .45rem 0; font-size: 1.02rem; }
+.menu-card .dots { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: .35; transform: translateY(-.25em); }
+.menu-card .price { font-weight: 600; font-variant-numeric: tabular-nums; }

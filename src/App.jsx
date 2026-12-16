@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import ChaLoader from './ChaLoader.jsx'
+import Menu from './Menu.jsx'
+import * as sound from './sound.js'
 import './home.css'
 
 const IMG = {
@@ -75,7 +77,18 @@ export default function App() {
   const pct = useLoad(firstSrc)
   const [phase, setPhase] = useState('loading')
   const [poured, setPoured] = useState(false)
-  const loaded = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before the intro starts
+  // "tap to enter" unlocks sound (browsers block audio until a tap or key press)
+  const [entered, setEntered] = useState(sound.SOUND.gate !== 'tap')
+  const [muted, setMuted] = useState(() => localStorage.getItem('muted') ? localStorage.getItem('muted') === '1' : sound.SOUND.gate === 'muted')
+  const ready = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before anything else
+  const loaded = ready && entered
+  const enter = () => { if (!muted) sound.unlock(); setEntered(true) }
+  const toggleMute = () => {
+    const m = !muted
+    setMuted(m); localStorage.setItem('muted', m ? '1' : '0')
+    if (!m) sound.unlock().then(() => { sound.setMuted(false); if (after('sign')) { sound.ambience(night ? 'night' : 'day'); sound.music() } })
+    else sound.setMuted(true)
+  }
 
   useEffect(() => {
     if (!loaded) return
@@ -85,12 +98,33 @@ export default function App() {
     return () => timers.forEach(clearTimeout)
   }, [loaded, reduce])
 
+  // sounds follow the intro: the tube flickers on with the sign (night), then ambience, then music
+  useEffect(() => {
+    if (phase === 'sign' && night) sound.signOn()
+    if (phase === 'reveal') sound.ambience(night ? 'night' : 'day')
+    if (phase === 'title') sound.music()
+  }, [phase])
+  const firstNight = useRef(night)
+  useEffect(() => { // theme switch: crossfade ambience, and the sign buzzes on again at night
+    if (firstNight.current === night) return
+    firstNight.current = null
+    sound.ambience(night ? 'night' : 'day')
+    if (night) sound.signOn()
+  }, [night])
+  useEffect(() => { sound.setMuted(muted) }, [muted])
+
+  // the page only scrolls once the intro is done; the title drifts up and fades as you scroll
+  useEffect(() => { document.body.style.overflow = phase === 'title' ? '' : 'hidden' }, [phase])
+  const { scrollY } = useScroll()
+  const titleFade = useTransform(scrollY, [0, 400], [1, 0])
+
   const after = (p) => PHASES.indexOf(phase) >= PHASES.indexOf(p)
   const signMask = `radial-gradient(circle calc(var(--w) * ${SIGN.r / 100}) at ${SIGN.x}% ${SIGN.y}%, #000 92%, transparent 100%)`
   const titled = phase === 'title'
 
   return (
-    <div className={`home ${night ? 'night' : 'day'}`}>
+    <div className={night ? 'night' : 'day'}>
+    <div className="home">
       {/* the storefront: a box at the image's shape that covers the screen, centred on the shop */}
       <div className="scene" style={{ '--aspect': ASPECT }}>
         <motion.div
@@ -124,6 +158,39 @@ export default function App() {
         </motion.div>
       </div>
 
+
+      {/* loading screen: the logo fills up from the bottom */}
+      <AnimatePresence>
+        {phase === 'loading' && (
+          <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
+            {ready && !entered && (
+              <motion.button className="enter" onClick={enter} autoFocus initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+                Tap to enter
+              </motion.button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+
+    {titled && (
+      <main className="page">
+        <motion.h1 className="title"
+          initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          <motion.span style={{ opacity: titleFade }} className="title-inner">
+            <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
+            <span className="en" aria-hidden="true">CAFÉ</span>
+            <span className="sr-only">Roshik Cafe</span>
+          </motion.span>
+        </motion.h1>
+        <Menu />
+      </main>
+    )}
+
       {titled && (
         <motion.button
           className="theme-toggle"
@@ -142,29 +209,15 @@ export default function App() {
         </motion.button>
       )}
 
-      <AnimatePresence>
-        {titled && (
-          <motion.h1
-            className="title"
-            initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
-          >
-            <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
-            <span className="en" aria-hidden="true">CAFÉ</span>
-            <span className="sr-only">Roshik Cafe</span>
-          </motion.h1>
-        )}
-      </AnimatePresence>
-
-      {/* loading screen: the logo fills up from the bottom */}
-      <AnimatePresence>
-        {phase === 'loading' && (
-          <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {titled && (
+        <motion.button className="mute" onClick={toggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!muted}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 1 }}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            {muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />}
+          </svg>
+        </motion.button>
+      )}
     </div>
   )
 }
