@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import ChaLoader from './ChaLoader.jsx'
 import Menu from './Menu.jsx'
+import About from './About.jsx'
 import './home.css'
 
 const IMG = {
@@ -91,6 +92,33 @@ export default function App() {
   const { scrollY } = useScroll()
   const titleFade = useTransform(scrollY, [0, 400], [1, 0])
 
+  // mouse position as springy -1..1 values; layers move by different depths (mouse only, not touch or reduced motion)
+  const mx = useSpring(0, { stiffness: 60, damping: 18 }), my = useSpring(0, { stiffness: 60, damping: 18 })
+  useEffect(() => {
+    if (reduce || !matchMedia('(pointer: fine)').matches) return
+    const move = (e) => { mx.set((e.clientX / innerWidth) * 2 - 1); my.set((e.clientY / innerHeight) * 2 - 1) }
+    addEventListener('pointermove', move)
+    return () => removeEventListener('pointermove', move)
+  }, [reduce])
+  const bgX = useTransform(mx, (v) => v * -12), bgY = useTransform(my, (v) => v * -8)
+  const titleX = useTransform(mx, (v) => v * 18), titleY = useTransform(my, (v) => v * 12)
+  const titleRY = useTransform(mx, (v) => v * 8), titleRX = useTransform(my, (v) => v * -6)
+
+  // top-left nav: smooth scroll to each part, highlight the one on screen
+  const NAV = [['home', 'Home'], ['menu', 'Menu'], ['about', 'About Us']]
+  const [active, setActive] = useState('home')
+  useEffect(() => {
+    if (phase !== 'title') return
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [phase])
+  const go = (e, id) => {
+    e.preventDefault()
+    document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+    history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id)
+  }
+
   const after = (p) => PHASES.indexOf(phase) >= PHASES.indexOf(p)
   const signMask = `radial-gradient(circle calc(var(--w) * ${SIGN.r / 100}) at ${SIGN.x}% ${SIGN.y}%, #000 92%, transparent 100%)`
   const titled = phase === 'title'
@@ -102,6 +130,7 @@ export default function App() {
       <div className="scene" style={{ '--aspect': ASPECT }}>
         <motion.div
           className="scene-inner"
+          style={{ x: bgX, y: bgY }}
           initial={false}
           animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
           transition={{ duration: reduce ? 0 : 0.7, ease: 'easeInOut' }}
@@ -144,20 +173,30 @@ export default function App() {
 
     {titled && (
       <main className="page">
-        <motion.h1 className="title"
+        <motion.h1 className="title" id="home"
           initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          <motion.span style={{ opacity: titleFade }} className="title-inner">
+          <motion.span style={{ opacity: titleFade, x: titleX, y: titleY, rotateX: titleRX, rotateY: titleRY }} className="title-inner">
             <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
             <span className="en" aria-hidden="true">CAFÉ</span>
             <span className="sr-only">Roshik Cafe</span>
           </motion.span>
         </motion.h1>
-        <Menu />
+        <Menu mx={mx} my={my} />
+        <About />
       </main>
     )}
+
+      {titled && (
+        <motion.nav className="site-nav" aria-label="Main" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 1 }}>
+          {NAV.map(([id, label]) => (
+            <a key={id} href={'#' + id} onClick={(e) => go(e, id)} aria-current={active === id ? 'true' : undefined}>{label}</a>
+          ))}
+        </motion.nav>
+      )}
 
       {titled && (
         <motion.button

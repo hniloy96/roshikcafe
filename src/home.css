@@ -39,7 +39,7 @@ body.scene-page { margin: 0; }
 .pct { margin: 0; font: 600 1rem var(--sans); letter-spacing: .1em; color: #888; font-variant-numeric: tabular-nums; }
 
 /* Title over the blurred storefront, lettered like the logo */
-.title {
+.title { perspective: 900px;
   position: relative; height: 100svh; margin: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   line-height: .9; pointer-events: none;
@@ -96,10 +96,6 @@ body.scene-page { margin: 0; }
 .sticker small { font-weight: 700; font-size: .8rem; }
 .sticker b { font-size: 1.7rem; color: #c8351a; }
 
-.menu-jump { position: sticky; top: .75rem; z-index: 5; display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0 2rem; }
-.menu-jump a { padding: .35rem 1rem; border-radius: 999px; background: #fffaf0; color: var(--ink); text-decoration: none; font-weight: 700;
-  border: 2px solid var(--ink); box-shadow: 2px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s; }
-.menu-jump a:hover, .menu-jump a:focus-visible { background: #f7cf1a; transform: translate(-1px, -2px); box-shadow: 3px 5px 0 var(--ink); outline: none; }
 
 .posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; }
 .poster { scroll-margin-top: 4.5rem; padding: 1.3rem 1.4rem 1.1rem; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 6px 0 var(--ink);
@@ -136,9 +132,47 @@ body.scene-page { margin: 0; }
 .menu-notes { margin: 2.5rem 0 0; text-align: center; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
 
 @media (max-width: 640px) {
-  .menu-jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding: .2rem 4rem .5rem 1rem; }
-  .menu-jump a { flex: none; font-size: .9rem; }
   .sticker { width: 74px; height: 74px; top: .2rem; right: 0; }
   .sticker b { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .poster, .ticket { transition: none; } }
+
+/* mouse parallax wrappers keep 3D tilts subtle */
+.posters > div, .combos > div { transform-style: preserve-3d; }
+.sticker-wrap { position: absolute; right: max(0px, 8%); top: 1.2rem; }
+.sticker-wrap .sticker { position: relative; top: auto; right: auto; }
+@media (max-width: 640px) { .sticker-wrap { top: .2rem; right: 0; } }
+
+/* vines: thin line-art in café green, drawn in when the menu arrives */
+.posters { position: relative; }
+.vine { position: absolute; pointer-events: none; overflow: visible; }
+.vine-stem { fill: none; stroke: #4f7a2a; stroke-width: 2.2; stroke-linecap: round; }
+.vine-leaf { fill: #7fae45; stroke: #3f6a20; stroke-width: 1.2; stroke-linejoin: round; }
+.night .vine-stem { stroke: #8cc152; } .night .vine-leaf { fill: #6a9c3a; stroke: #a5d36a; }
+.vine-head { top: 50%; width: clamp(110px, 22vw, 230px); translate: 0 -60%; }
+.vine-head.left { right: calc(50% + clamp(90px, 16vw, 170px)); }
+.vine-head.right { left: calc(50% + clamp(90px, 16vw, 170px)); scale: -1 1; }
+.vine-side { top: -1rem; height: calc(100% + 2rem); width: 46px; }
+.vine-side.left { left: -58px; } .vine-side.right { right: -58px; scale: -1 1; }
+@media (max-width: 1220px) { .vine-side { display: none; } }
+
+/* top-left nav */
+.site-nav { position: fixed; top: max(1rem, env(safe-area-inset-top)); left: 1rem; z-index: 20; display: flex; gap: .25rem; padding: .3rem;
+  border-radius: 999px; background: rgba(20, 12, 6, .35); border: 1px solid rgba(255, 255, 255, .3);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.site-nav a { padding: .4rem .95rem; border-radius: 999px; color: #fff; text-decoration: none; font: 700 .95rem "Baloo Da 2", sans-serif; transition: background .25s, color .25s; }
+.site-nav a:hover { background: rgba(255, 255, 255, .15); }
+.site-nav a[aria-current] { background: #f7cf1a; color: #1a0a04; }
+.site-nav a:focus-visible { outline: 2px solid #f7cf1a; outline-offset: 2px; }
+@media (max-width: 480px) { .site-nav a { padding: .35rem .7rem; font-size: .85rem; } }
+
+/* About placeholder */
+.about { width: min(820px, 100% - 2rem); margin: 0 auto 8rem; padding: 2rem clamp(1.2rem, 4vw, 2.5rem); scroll-margin-top: 4.5rem;
+  background: #fff6e2; color: #2a1a10; border: 3px solid #1a0a04; border-radius: 14px; box-shadow: 6px 7px 0 #1a0a04; font-family: "Baloo Da 2", sans-serif; }
+.about h2 { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.about h2 span { font: 700 clamp(2.2rem, 6vw, 3rem) Atma, sans-serif; color: #ec4a1c; }
+.about h2 small { font: 800 1rem "Baloo Da 2", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a5226; }
+.about dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.about dt { font-weight: 800; color: #8a5226; } .about dd { margin: 0; }
+.map-slot { display: grid; place-items: center; height: 220px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; }
+#menu { scroll-margin-top: 4rem; }
