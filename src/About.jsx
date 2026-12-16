@@ -116,7 +116,6 @@ export default function About({ mx, my }) {
             )}
           </div>
         </div>
-        <p className="credit">Patishapta photo: <a href="https://commons.wikimedia.org/wiki/File:Patishapta_with_kheer_-_Berhampore_01.jpg" target="_blank" rel="noreferrer">Random4556</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
     </motion.section>
     </>
   )

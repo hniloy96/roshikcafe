@@ -95,15 +95,16 @@ export default function App() {
   const pct = useLoad(firstSrc, otherSrc)
   const [phase, setPhase] = useState('loading')
   const [poured, setPoured] = useState(false)
-  const loaded = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before the intro starts
+  // The loader and the intro always play in full, even with the system's "reduce motion" on (the owner's choice):
+  // the chai pull finishes at least 4 pours before the intro starts.
+  const loaded = pct >= 100 && poured
 
   useEffect(() => {
     if (!loaded) return
-    if (reduce) { setPhase('title'); return }
     const at = (p, s) => setTimeout(() => setPhase(p), 450 + s * 1000) // let the full glass settle first
     const timers = [at('sign', T.sign), at('reveal', T.reveal), at('title', T.title)]
     return () => timers.forEach(clearTimeout)
-  }, [loaded, reduce])
+  }, [loaded])
 
   // the page only scrolls once the intro is done; the title drifts up and fades as you scroll
   useEffect(() => { document.body.style.overflow = phase === 'title' ? '' : 'hidden' }, [phase])
@@ -177,7 +178,7 @@ export default function App() {
           style={{ x: bgX, y: bgY }}
           initial={false}
           animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
-          transition={{ duration: reduce ? 0 : 0.7, ease: 'easeInOut' }}
+          transition={{ duration: 0.7, ease: 'easeInOut' }}
         >
           {['day', 'night'].map((mode) => {
             const on = (mode === 'night') === night
@@ -185,7 +186,7 @@ export default function App() {
             if (!on && !titled) return null
             return (
               <motion.div key={mode} className="layer" initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.9, ease: 'easeInOut' }}>
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: reduce ? 0 : 1.0, ease: 'easeOut' }}>
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: 1.0, ease: 'easeOut' }}>
                   <Storefront src={IMGS[mode]} className="art" />
                 </motion.div>
                 {/* the sign alone, lit first */}
@@ -193,8 +194,8 @@ export default function App() {
                   className="sign-only"
                   style={{ WebkitMaskImage: signMask, maskImage: signMask }}
                   initial={{ opacity: 0 }}
-                  animate={after('sign') ? { opacity: reduce ? 1 : [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
-                  transition={{ duration: reduce ? 0 : 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
+                  animate={after('sign') ? { opacity: [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
+                  transition={{ duration: 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
                 >
                   <Storefront src={IMGS[mode]} className={`art ${mode === 'night' ? 'sign-glow' : ''}`} />
                 </motion.div>
@@ -209,7 +210,7 @@ export default function App() {
       <AnimatePresence>
         {phase === 'loading' && (
           <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
+            <ChaLoader pct={pct} onDone={() => setPoured(true)} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -218,9 +219,9 @@ export default function App() {
     {titled && (
       <main className="page">
         <motion.h1 className="title" id="home"
-          initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+          transition={{ duration: 0.9, delay: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
         >
           <motion.span style={{ opacity: titleFade, x: titleX, y: titleY, rotateX: titleRX, rotateY: titleRY }} className="title-inner">
             <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
@@ -234,6 +235,15 @@ export default function App() {
           মজার মজার সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span>
         </motion.p>
         <About mx={mx} my={my} />
+        <footer className="site-footer">
+          <p>© {new Date().getFullYear()} Roshik Cafe. All rights reserved.</p>
+          <p>Site built and maintained by Hamim Niloy</p>
+          <p className="credit">
+            Photos: cha by Dilpreet Singh, snacks by kabir cheema, combo by Takashi Yamada (Unsplash) ·
+            patishapta by <a href="https://commons.wikimedia.org/wiki/File:Patishapta_with_kheer_-_Berhampore_01.jpg" target="_blank" rel="noreferrer">Random4556</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> ·
+            drinks by Ralf Roletschek (public domain)
+          </p>
+        </footer>
       </main>
     )}
 
