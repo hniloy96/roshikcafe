@@ -1,22 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import scene from './scene.config.js'
-import './scene.css'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import './home.css'
 
-const OVERSCAN = 1.08 // scene is drawn a bit larger than the screen so parallax never shows its edges
+const IMG = {
+  day: { webp: '/images/storefront-day.webp', jpg: '/images/storefront-day.jpg' },
+  night: { webp: '/images/storefront-night.webp', jpg: '/images/storefront-night.jpg' },
+}
+const ASPECT = 3840 / 2161
+// Where the round lit sign sits in the storefront image: centre as % of width/height, radius as % of width.
+const SIGN = { x: 50.5, y: 19.4, r: 8.4 }
+// Timeline after loading finishes (seconds): sign lights up, storefront fades in, then blur + title.
+const T = { sign: 0, reveal: 1.0, title: 2.6 }
+const PHASES = ['loading', 'sign', 'reveal', 'title']
+
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
-function useViewport() {
-  const [vp, setVp] = useState({ w: innerWidth, h: innerHeight })
-  useEffect(() => {
-    const onResize = () => setVp({ w: innerWidth, h: innerHeight })
-    addEventListener('resize', onResize)
-    return () => removeEventListener('resize', onResize)
-  }, [])
-  return vp
-}
-
-// Night by default when the visitor's system is dark; follows the system until they press the toggle.
 function useNight() {
   const [night, setNight] = useState(() => darkQuery().matches)
   useEffect(() => {
@@ -25,198 +23,125 @@ function useNight() {
     q.addEventListener('change', onChange)
     return () => q.removeEventListener('change', onChange)
   }, [])
-  return [night, setNight]
+  return night
 }
 
-// The walls show the <main> of menu.html / about.html, so that content lives in one place.
-function usePageMain(url) {
-  const [html, setHtml] = useState(null)
+// Real loading progress: downloads the storefront image (90%) and waits for the fonts (10%).
+function useLoad(src) {
+  const [pct, setPct] = useState(0)
   useEffect(() => {
-    if (!url) return
-    let live = true
-    setHtml(null)
-    fetch(url)
-      .then((r) => (r.ok ? r.text() : Promise.reject()))
-      .then((t) => live && setHtml(new DOMParser().parseFromString(t, 'text/html').querySelector('main')?.innerHTML ?? ''))
-      .catch(() => live && setHtml(''))
+    let live = true, img = 0, fonts = 0
+    const report = () => live && setPct(Math.round(img * 90 + fonts * 10))
+    // fonts are only fetched when used, so ask for the title fonts now
+    Promise.all([document.fonts.load('700 1em Atma', 'রসিক'), document.fonts.load('800 1em "Baloo Da 2"', 'CAFÉ')])
+      .catch(() => {}).then(() => { fonts = 1; report() })
+    ;(async () => {
+      try {
+        const res = await fetch(src)
+        const total = +res.headers.get('content-length') || 0
+        const reader = res.body.getReader()
+        let got = 0
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          got += value.length
+          if (total) { img = got / total; report() }
+        }
+      } catch { /* the <img> will still try to load it */ }
+      img = 1; report()
+    })()
     return () => { live = false }
-  }, [url])
-  return html
+  }, [src])
+  return pct
 }
 
-function Layer({ depth, sx, sy, className, children }) {
-  const x = useTransform(sx, (v) => v * -depth)
-  const y = useTransform(sy, (v) => v * -depth)
-  return <motion.div className={`layer ${className}`} style={{ x, y }}>{children}</motion.div>
+function Storefront({ src, className }) {
+  return (
+    <picture>
+      <source srcSet={src.webp} type="image/webp" />
+      <img className={className} src={src.jpg} alt="" />
+    </picture>
+  )
 }
-
-// A plain left click walks to the wall; ctrl/cmd/middle clicks still open the plain page.
-const isPlainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
 
 export default function App() {
   const reduce = useReducedMotion()
-  const vp = useViewport()
-  const [night, setNight] = useNight()
-  const [focus, setFocus] = useState(null) // key of the wall we are walking to
-  const [open, setOpen] = useState(false) // wall content showing (after the camera arrives)
-  const panelRef = useRef(null)
-  const returnFocus = useRef(null)
-  const wall = focus && scene.walls[focus]
-  const html = usePageMain(wall?.page)
-
-  // Mouse position, -0.5..0.5 for parallax and pixels for the light that follows the cursor.
-  const mx = useMotionValue(0), my = useMotionValue(0)
-  const px = useMotionValue(vp.w / 2), py = useMotionValue(vp.h / 2)
-  const sx = useSpring(mx, { stiffness: 50, damping: 18 }), sy = useSpring(my, { stiffness: 50, damping: 18 })
-  const lx = useSpring(px, { stiffness: 120, damping: 20 }), ly = useSpring(py, { stiffness: 120, damping: 20 })
-  const onPointerMove = (e) => {
-    if (e.pointerType !== 'mouse') return
-    px.set(e.clientX); py.set(e.clientY)
-    if (!reduce) { mx.set(e.clientX / vp.w - 0.5); my.set(e.clientY / vp.h - 0.5) }
-  }
-
-  // Scene box: covers the screen at the art's aspect ratio, so % positions line up with the image.
-  // The art is wider than most screens: cap how much of its width is cropped so both walls stay on
-  // screen (the sky colour and fog fill any space above/below). Phones crop more to keep it readable.
-  const sceneW = Math.max(vp.w, Math.min(vp.h * scene.aspect, vp.w * (vp.w < 700 ? 1.6 : 1.05))) * OVERSCAN
-  const sceneH = sceneW / scene.aspect
-  const box = { width: sceneW, height: sceneH, left: (vp.w - sceneW) / 2, top: (vp.h - sceneH) / 2 }
-
-  // Camera: scale up, then slide so the wall's centre lands in the middle of the screen.
-  let camera = { scale: 1, x: 0, y: 0, rotateY: 0 }
-  if (wall) {
-    const s = scene.zoom
-    const cx = ((wall.x + wall.w / 2) / 100 - 0.5) * sceneW
-    const cy = ((wall.y + wall.h / 2) / 100 - 0.5) * sceneH
-    camera = { scale: s, x: -cx * s, y: -cy * s, rotateY: focus === 'menu' ? 8 : -8 }
-  }
-
-  const go = (key) => (e) => {
-    if (!isPlainClick(e)) return
-    e.preventDefault()
-    returnFocus.current = e.currentTarget
-    setFocus(key)
-  }
-  const close = () => { setOpen(false); setFocus(null) }
+  const night = useNight()
+  const src = night ? IMG.night : IMG.day
+  const pct = useLoad(src.webp)
+  const [phase, setPhase] = useState('loading')
+  const loaded = pct >= 100
 
   useEffect(() => {
-    if (!focus) return
-    const onKey = (e) => e.key === 'Escape' && close()
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  }, [focus])
-  useEffect(() => {
-    if (open) panelRef.current?.focus()
-    else returnFocus.current?.focus()
-  }, [open])
+    if (!loaded) return
+    if (reduce) { setPhase('title'); return }
+    const at = (p, s) => setTimeout(() => setPhase(p), 500 + s * 1000) // 0.5s for the logo to finish filling
+    const timers = [at('sign', T.sign), at('reveal', T.reveal), at('title', T.title)]
+    return () => timers.forEach(clearTimeout)
+  }, [loaded, reduce])
+
+  const after = (p) => PHASES.indexOf(phase) >= PHASES.indexOf(p)
+  const signMask = `radial-gradient(circle calc(var(--w) * ${SIGN.r / 100}) at ${SIGN.x}% ${SIGN.y}%, #000 92%, transparent 100%)`
+  const titled = phase === 'title'
 
   return (
-    <div className={`stage ${night ? 'night' : 'day'}`} onPointerMove={onPointerMove}>
-      <h1 className="sr-only">Roshik Cafe</h1>
-
-      <header className="scene-nav">
-        <a className="scene-brand" href="/" onClick={(e) => { if (focus && isPlainClick(e)) { e.preventDefault(); close() } }}>
-          <img src={scene.logo} alt="" />
-          <span>Roshik Cafe</span>
-        </a>
-        <nav aria-label="Main">
-          {Object.entries(scene.walls).map(([key, w]) => (
-            <a key={key} href={w.page} onClick={go(key)} aria-current={focus === key ? 'page' : undefined}>{w.label}</a>
-          ))}
-          <button type="button" className="mode" onClick={() => setNight((n) => !n)} aria-pressed={night}>
-            {night ? '☀ Day' : '☾ Night'}
-          </button>
-        </nav>
-      </header>
-
-      <motion.div
-        className="camera"
-        animate={camera}
-        transition={reduce ? { duration: 0 } : { duration: 1.3, ease: [0.65, 0, 0.35, 1] }}
-        onAnimationComplete={() => focus && setOpen(true)}
-      >
-        <Layer depth={14} sx={sx} sy={sy} className="base">
-          <div className="scene" style={box} aria-hidden={!!focus || undefined}>
-            <img className="art" src={scene.day} alt="" style={{ filter: scene.dayFilter }} />
-            <motion.img
-              className="art"
-              src={scene.night}
-              alt=""
-              initial={false}
-              animate={{ opacity: night ? 1 : 0 }}
-              transition={{ duration: reduce ? 0 : 1.2 }}
-            />
-            {Object.entries(scene.walls).map(([key, w]) => (
-              <a
-                key={key}
-                className="hotspot"
-                href={w.page}
-                onClick={go(key)}
-                tabIndex={focus ? -1 : undefined}
-                style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.w}%`, height: `${w.h}%` }}
-              >
-                <span className="hotspot-label">{w.label}</span>
-              </a>
-            ))}
-          </div>
-        </Layer>
-
-        <Layer depth={26} sx={sx} sy={sy} className="sign-layer">
-          <div className="scene" style={box}>
-            <div
-              className={`sign ${night ? 'lit' : ''}`}
-              style={{ left: `${scene.sign.x}%`, top: `${scene.sign.y}%`, width: `${scene.sign.width}%`, fontSize: Math.min(sceneW * scene.sign.width / 100 * 0.16, vp.w * 0.085) }}
-              aria-hidden="true"
-            >
-              <img src={scene.logo} alt="" />
-              <span className="bn" lang="bn">রসিক</span>
-              <span className="en">CAFÉ</span>
-            </div>
-          </div>
-        </Layer>
-
-        <Layer depth={45} sx={sx} sy={sy} className="fog fog-back" />
-        <Layer depth={70} sx={sx} sy={sy} className="fog fog-front" />
-        <div className="layer haze" />
-      </motion.div>
-
-      <motion.div className="cursor-light" style={{ x: lx, y: ly }} aria-hidden="true" />
+    <div className={`home ${night ? 'night' : 'day'}`}>
+      {/* the storefront: a box at the image's shape that covers the screen, centred on the shop */}
+      <div className="scene" style={{ '--aspect': ASPECT }}>
+        <motion.div
+          className="scene-inner"
+          initial={false}
+          animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
+          transition={{ duration: reduce ? 0 : 1.2, ease: 'easeInOut' }}
+        >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: reduce ? 0 : 1.4, ease: 'easeOut' }}>
+            <Storefront src={src} className="art" />
+          </motion.div>
+          {/* the sign alone, lit first */}
+          <motion.div
+            className="sign-only"
+            style={{ WebkitMaskImage: signMask, maskImage: signMask }}
+            initial={{ opacity: 0 }}
+            animate={after('sign') ? { opacity: reduce ? 1 : [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
+          >
+            <Storefront src={src} className="art sign-glow" />
+          </motion.div>
+        </motion.div>
+      </div>
 
       <AnimatePresence>
-        {wall?.closeup && (
-          // Fades in while the camera is still moving, so the zoomed storefront is never seen stretched.
-          <motion.img
-            key={wall.closeup}
-            className="closeup"
-            src={wall.closeup}
-            alt=""
-            initial={{ opacity: 0, scale: reduce ? 1 : 1.12 }}
-            animate={{ opacity: 1, scale: 1, transition: { delay: reduce ? 0 : 0.35, duration: reduce ? 0 : 0.95, ease: [0.33, 0, 0.2, 1] } }}
-            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.5 } }}
-          />
+        {titled && (
+          <motion.h1
+            className="title"
+            initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
+            <span className="en" aria-hidden="true">CAFÉ</span>
+            <span className="sr-only">Roshik Cafe</span>
+          </motion.h1>
         )}
       </AnimatePresence>
 
+      {/* loading screen: the logo fills up from the bottom */}
       <AnimatePresence>
-        {open && wall && (
-          <motion.section
-            key={focus}
-            ref={panelRef}
-            className="wall-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label={wall.label}
-            tabIndex={-1}
-            initial={{ opacity: 0, y: reduce ? 0 : 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.45 }}
-          >
-            <button type="button" className="back" onClick={close}>← Back to the storefront</button>
-            {html === null && <p className="muted">Loading…</p>}
-            {html === '' && <p>Couldn't load this. <a href={wall.page}>Open the {wall.label} page</a></p>}
-            {html && <div className="wall-content" dangerouslySetInnerHTML={{ __html: html }} />}
-          </motion.section>
+        {phase === 'loading' && (
+          <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="loader-logo">
+              <img className="empty" src="/images/logo-512.png" alt="" />
+              <motion.img
+                className="full"
+                src="/images/logo-512.png"
+                alt=""
+                initial={{ clipPath: 'inset(100% 0 0 0)' }}
+                animate={{ clipPath: `inset(${100 - pct}% 0 0 0)` }}
+                transition={{ duration: reduce ? 0 : 0.4, ease: 'easeOut' }}
+              />
+            </div>
+            <p className="pct">{pct}%</p>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
