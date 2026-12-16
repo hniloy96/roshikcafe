@@ -246,8 +246,8 @@ body.scene-page { margin: 0; }
 .map a:hover { translate: 0 -2px; box-shadow: 4px 6px 0 #1a0a04; }
 .map-slot { display: grid; place-items: center; height: 200px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; font-weight: 600; }
 
-/* teaser between the menu and About */
-.teaser { width: min(760px, 100% - 2rem); margin: 22vh auto 22vh; padding: 1.4rem 1.8rem; text-align: center;
+/* message sign between the title and the menu */
+.teaser { width: min(760px, 100% - 2rem); margin: 20vh auto 12vh; padding: 1.4rem 1.8rem; text-align: center;
   font: 700 clamp(1.5rem, 4vw, 2.4rem)/1.35 Atma, "Baloo Da 2", sans-serif; color: #1a0a04; background: #f7cf1a;
   border: 3px solid #1a0a04; border-radius: 16px; box-shadow: 6px 7px 0 #1a0a04; }
 .teaser p { margin: 0; }
@@ -357,7 +357,7 @@ html:has(.day), html:has(.day) body { background: #fff; }
 /* computers: more breathing room between sections, and room for the Adda photo above the combo cards */
 @media (min-width: 900px) {
   .combos-head { margin-bottom: 4.5rem; }
-  .teaser { margin-block: 34vh; }
+  .teaser { margin-block: 26vh 16vh; }
   .about { margin-bottom: 18rem; }
 }
 
@@ -399,3 +399,6 @@ html:has(.day), html:has(.day) body { background: #fff; }
 .day .site-footer { background: rgba(255,246,226,.82); color: #3b2a20; }
 /* big and ultra-wide screens: scale the content up so it isn't a thin strip in the middle */
 @media (min-width: 2200px) and (min-height: 1200px) { .page, .site-nav, .theme-toggle { zoom: 1.35; } }
+/* tablets and phones: combo tickets match the poster width; tiny phones keep the Adda photo on screen */
+@media (max-width: 899px) { .combos { width: min(440px, 88%); margin-inline: auto; grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .combo-photo { right: calc(50% + 4.3rem); width: 92px; } }

@@ -239,7 +239,6 @@ export default function App() {
             <span className="sr-only">Roshik Cafe</span>
           </motion.span>
         </motion.h1>
-        <Menu mx={mx} my={my} />
         <motion.div className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
           viewport={{ once: true, margin: '-15% 0px' }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
           {promoOn && (
@@ -250,6 +249,7 @@ export default function App() {
           )}
           <p>{promoOn ? 'আরো মজার মজার' : 'মজার মজার'} সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span></p>
         </motion.div>
+        <Menu mx={mx} my={my} />
         <About mx={mx} my={my} />
         <footer className="site-footer">
           <p>Site built and maintained by Hamim Niloy</p>
