@@ -92,13 +92,29 @@ export default function App() {
   const { scrollY } = useScroll()
   const titleFade = useTransform(scrollY, [0, 400], [1, 0])
 
-  // mouse position as springy -1..1 values; layers move by different depths (mouse only, not touch or reduced motion)
+  // springy -1..1 values that the layers follow at different depths: the mouse on computers, the phone's tilt on phones
   const mx = useSpring(0, { stiffness: 60, damping: 18 }), my = useSpring(0, { stiffness: 60, damping: 18 })
   useEffect(() => {
-    if (reduce || !matchMedia('(pointer: fine)').matches) return
-    const move = (e) => { mx.set((e.clientX / innerWidth) * 2 - 1); my.set((e.clientY / innerHeight) * 2 - 1) }
-    addEventListener('pointermove', move)
-    return () => removeEventListener('pointermove', move)
+    if (reduce) return
+    if (matchMedia('(pointer: fine)').matches) {
+      const move = (e) => { mx.set((e.clientX / innerWidth) * 2 - 1); my.set((e.clientY / innerHeight) * 2 - 1) }
+      addEventListener('pointermove', move)
+      return () => removeEventListener('pointermove', move)
+    }
+    if (!('DeviceOrientationEvent' in window)) return
+    const clamp = (v) => Math.max(-1, Math.min(1, v))
+    let base = null // the way the phone is held when we start counts as "centre"
+    const tilt = (e) => {
+      if (e.beta == null) return
+      base ??= { b: e.beta, g: e.gamma }
+      base.b += (e.beta - base.b) * 0.01; base.g += (e.gamma - base.g) * 0.01 // slowly re-centre if they change how they hold it
+      mx.set(clamp((e.gamma - base.g) / 20)); my.set(clamp((e.beta - base.b) / 20))
+    }
+    addEventListener('deviceorientation', tilt) // Android sends tilt straight away
+    // iPhones only send it after a tap and a yes, so ask on the first tap
+    const ask = () => DeviceOrientationEvent.requestPermission?.().catch(() => {})
+    addEventListener('touchend', ask, { once: true })
+    return () => { removeEventListener('deviceorientation', tilt); removeEventListener('touchend', ask) }
   }, [reduce])
   const bgX = useTransform(mx, (v) => v * -12), bgY = useTransform(my, (v) => v * -8)
   const titleX = useTransform(mx, (v) => v * 18), titleY = useTransform(my, (v) => v * 12)
