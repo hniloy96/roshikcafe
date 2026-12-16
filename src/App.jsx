@@ -243,8 +243,9 @@ export default function App() {
         <motion.div className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
           viewport={{ once: true, margin: '-15% 0px' }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
           {promoOn && (
-            <p className="promo"><span className="promo-tag">সীমিত সময়ের অফার</span>
-              এক প্লেট মোমো (৫ পিস) আর যেকোনো একটি চা অর্ডার করলেই পাচ্ছেন ১টি শিঙাড়া একদম ফ্রি! মেনুর বাইরের আমাদের এই স্পেশাল আইটেমটি চেখে দেখতে ভুলবেন না।</p>
+            <p className="promo"><span className="promo-tag" lang="en">⚡ LIMITED TIME OFFER! ⚡</span>
+              <span className="promo-big">মোমো (৫ পিস) + যেকোনো চা = শিঙাড়া একদম ফ্রি!!! 🥟☕</span>
+              মেনুতে খুঁজেও পাবেন না, শুধু এই সপ্তাহেই! দেরি না করে আজই চলে আসুন রসিকে! 🔥</p>
           )}
           <p>{promoOn ? 'আরো মজার মজার' : 'মজার মজার'} সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span></p>
         </motion.div>
