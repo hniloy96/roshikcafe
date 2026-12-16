@@ -254,6 +254,7 @@ body.scene-page { margin: 0; }
 .teaser .promo { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 3px dashed rgba(26,10,4,.45); font-size: .82em; color: #b3260b; }
 .promo-tag { display: block; width: fit-content; margin: 0 auto .6rem; padding: .2rem .9rem; border-radius: 999px; background: #e8341c; color: #fff;
   font: 800 .62em/1.3 "Baloo Da 2", sans-serif; letter-spacing: .06em; box-shadow: 3px 3px 0 #1a0a04; animation: promo-pop 1.6s ease-in-out infinite; }
+.promo-en { display: block; margin-bottom: .4rem; font: 800 .8em/1.25 "Baloo Da 2", sans-serif; color: #1a0a04; }
 .promo-big { display: block; margin-bottom: .35rem; font-size: 1.22em; color: #1a0a04; }
 @keyframes promo-pop { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08) rotate(2deg); } }
 .address { margin: 0 0 .7rem; font-weight: 700; font-size: 1.05rem; color: #3b2a20; }
