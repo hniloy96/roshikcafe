@@ -25,6 +25,7 @@ export default {
     about: { label: 'About us', page: '/about.html', closeup: '/images/about.jpg', x: 63.5, y: 27.5, w: 32, h: 58 },
   },
 
-  // How far the camera pushes in when a wall is clicked.
-  zoom: 2.4,
+  // How far the camera pushes in when a wall is clicked. Kept small so the storefront art is never
+  // stretched; the full-size close-up photo fades in during the move instead.
+  zoom: 1.4,
 }

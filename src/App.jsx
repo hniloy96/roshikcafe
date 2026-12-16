@@ -183,16 +183,16 @@ export default function App() {
       <motion.div className="cursor-light" style={{ x: lx, y: ly }} aria-hidden="true" />
 
       <AnimatePresence>
-        {open && wall?.closeup && (
+        {wall?.closeup && (
+          // Fades in while the camera is still moving, so the zoomed storefront is never seen stretched.
           <motion.img
             key={wall.closeup}
             className="closeup"
             src={wall.closeup}
             alt=""
-            initial={{ opacity: 0, scale: reduce ? 1 : 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.7 }}
+            initial={{ opacity: 0, scale: reduce ? 1 : 1.12 }}
+            animate={{ opacity: 1, scale: 1, transition: { delay: reduce ? 0 : 0.35, duration: reduce ? 0 : 0.95, ease: [0.33, 0, 0.2, 1] } }}
+            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.5 } }}
           />
         )}
       </AnimatePresence>
