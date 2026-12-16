@@ -287,8 +287,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } .visit .map iframe { height: 250px; } }
 
 /* phones: never show white behind the page, even when the browser bars slide away */
-html, body { background: #352921; overscroll-behavior: none; }
-html:has(.day) , html:has(.day) body { background: #79695e; }
+html, body { background: #000; overscroll-behavior: none; }
+html:has(.day), html:has(.day) body { background: #fff; }
 .home { height: 100vh; height: 100lvh; inset: 0 0 auto; }
 .scene { --w: max(100vw, calc(100lvh * var(--aspect))); }
 
@@ -326,7 +326,9 @@ html:has(.day) , html:has(.day) body { background: #79695e; }
 
 /* upright phones with the tall photo: plain cover, no fades or fill needed */
 @media (orientation: portrait) and (max-width: 820px) {
-  .scene.phone { --w: max(100vw, calc(100lvh * var(--aspect))); top: 50%; mask-image: none; -webkit-mask-image: none; }
+  /* the photo melts into black (night) or white (day) at its top and bottom, the same colour as the page behind and Safari's bars */
+  .scene.phone { --w: max(100vw, calc(100lvh * var(--aspect))); top: 50%;
+    --fade: linear-gradient(transparent, #000 7%, #000 84%, transparent); mask-image: var(--fade); -webkit-mask-image: var(--fade); }
   .home:has(.scene.phone)::before { display: none; }
 }
 
@@ -345,3 +347,4 @@ html:has(.day) , html:has(.day) body { background: #79695e; }
   .teaser { margin-block: 34vh; }
   .about { margin-bottom: 18rem; }
 }
+@media (max-width: 899px) { .combos-head { margin-bottom: 4rem; } .combo-photo { width: 100px; top: 24px; } }
