@@ -7,7 +7,7 @@ const FLUTES = [-21, -10.5, 0, 10.5, 21].map((x) => `M${x},-40 L${x * 0.77},41`)
 const REST = [{ x: 75, y: 175 }, { x: 175, y: 175 }] // left and right glass on the table
 const LIFT = [{ x: 107, y: 62 }, { x: 143, y: 62 }] // where each one goes to pour into the other
 const TILT = 115, FULL = 0.85
-const POUR = 0.85, UP = 0.2, DOWN = 0.18 // seconds: whole pour, lift/tip, put back
+const POUR = 0.6, UP = 0.14, DOWN = 0.13 // seconds: whole pour, lift/tip, put back
 const MIN_POURS = 4
 
 const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t))
@@ -57,7 +57,11 @@ export default function ChaLoader({ pct, onDone }) {
   const landX = D.x + (src === 0 ? -8 : 8)
   const midX = (S.lip[0] + landX) / 2
 
+  // the counter follows the pours, but never runs ahead of the real loading
+  const shown = done.current ? 100 : Math.min(pct, Math.floor((t / (MIN_POURS * POUR)) * 100))
+
   return (
+    <>
     <svg className={`cha${done.current ? ' done' : ''}`} viewBox="0 0 250 240" aria-hidden="true">
       <defs>
         <linearGradient id="cha-tea" x1="0" y1="0" x2="0" y2="1">
@@ -95,5 +99,7 @@ export default function ChaLoader({ pct, onDone }) {
         </g>
       ))}
     </svg>
+    <p className="pct">{shown}%</p>
+    </>
   )
 }

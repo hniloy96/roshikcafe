@@ -162,7 +162,6 @@ export default function App() {
         {phase === 'loading' && (
           <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
             <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
-            <p className="pct">{pct}%</p>
           </motion.div>
         )}
       </AnimatePresence>
