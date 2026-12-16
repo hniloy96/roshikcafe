@@ -368,3 +368,7 @@ html:has(.day), html:has(.day) body { background: #fff; }
 /* the map fades in once Google has drawn it, instead of flashing in blank first */
 .map iframe { opacity: 0; transition: opacity .6s ease; background: #e9e1d4; }
 .map iframe.ready { opacity: 1; }
+
+/* photo credit under the Visit card (required by the patishapta photo's licence) */
+.credit { margin: 1.2rem 0 0; text-align: center; font-size: .72rem; color: rgba(59, 42, 32, .65); }
+.credit a { color: inherit; }
