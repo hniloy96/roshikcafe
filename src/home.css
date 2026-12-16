@@ -315,3 +315,9 @@ html, body { background: #1a0a04; overscroll-behavior: none; }
 @media (max-width: 640px) {
   .title { padding-top: calc(4.5rem + env(safe-area-inset-top)); box-sizing: border-box; }
 }
+
+/* upright phones with the tall photo: plain cover, no fades or fill needed */
+@media (orientation: portrait) and (max-width: 820px) {
+  .scene.phone { --w: max(100vw, calc(100lvh * var(--aspect))); top: 50%; mask-image: none; -webkit-mask-image: none; }
+  .home:has(.scene.phone)::before { display: none; }
+}

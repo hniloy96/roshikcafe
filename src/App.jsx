@@ -9,9 +9,15 @@ const IMG = {
   day: { webp: '/images/storefront-day.webp', jpg: '/images/storefront-day.jpg' },
   night: { webp: '/images/storefront-night.webp', jpg: '/images/storefront-night.jpg' },
 }
-const ASPECT = 3840 / 2161
-// Where the round lit sign sits in the storefront image: centre as % of width/height, radius as % of width.
-const SIGN = { x: 50.5, y: 19.4, r: 8.4 }
+// Upright phones get tall versions of the same photo (sky and road added above and below the untouched shop).
+const IMG_PHONE = {
+  day: { webp: '/images/storefront-day-phone.webp', jpg: '/images/storefront-day-phone.jpg' },
+  night: { webp: '/images/storefront-night-phone.webp', jpg: '/images/storefront-night-phone.jpg' },
+}
+const ASPECT = 3840 / 2161, ASPECT_PHONE = 1290 / 3000
+// Where the round lit sign sits in each image: centre as % of width/height, radius as % of width.
+const SIGN = { x: 50.5, y: 19.4, r: 8.4 }, SIGN_PHONE = { x: 50.93, y: 36.24, r: 15.63 }
+const PHONE_QUERY = '(orientation: portrait) and (max-width: 820px)'
 // Timeline after loading finishes (seconds): sign lights up, storefront fades in, then blur + title.
 const T = { sign: 0, reveal: 1.0, title: 2.0 }
 const PHASES = ['loading', 'sign', 'reveal', 'title']
@@ -73,7 +79,9 @@ function Storefront({ src, className }) {
 export default function App() {
   const reduce = useReducedMotion()
   const [night, toggleNight] = useNight()
-  const [firstSrc] = useState(() => (night ? IMG.night : IMG.day).webp) // the loader waits for the first picture only
+  const [phone] = useState(() => matchMedia(PHONE_QUERY).matches) // picked once at load so the intro never swaps pictures midway
+  const IMGS = phone ? IMG_PHONE : IMG, SIGNP = phone ? SIGN_PHONE : SIGN
+  const [firstSrc] = useState(() => (night ? IMGS.night : IMGS.day).webp) // the loader waits for the first picture only
   const pct = useLoad(firstSrc)
   const [phase, setPhase] = useState('loading')
   const [poured, setPoured] = useState(false)
@@ -137,7 +145,7 @@ export default function App() {
   }
 
   const after = (p) => PHASES.indexOf(phase) >= PHASES.indexOf(p)
-  const signMask = `radial-gradient(circle calc(var(--w) * ${SIGN.r / 100}) at ${SIGN.x}% ${SIGN.y}%, #000 92%, transparent 100%)`
+  const signMask = `radial-gradient(circle calc(var(--w) * ${SIGNP.r / 100}) at ${SIGNP.x}% ${SIGNP.y}%, #000 92%, transparent 100%)`
   const titled = phase === 'title'
 
   // phones: tuck the nav away while scrolling down so it never sits on the text; bring it back on any scroll up
@@ -153,7 +161,7 @@ export default function App() {
     <div className={night ? 'night' : 'day'}>
     <div className={after('reveal') ? 'home revealed' : 'home'}>
       {/* the storefront: a box at the image's shape that covers the screen, centred on the shop */}
-      <div className="scene" style={{ '--aspect': ASPECT }}>
+      <div className={phone ? 'scene phone' : 'scene'} style={{ '--aspect': phone ? ASPECT_PHONE : ASPECT }}>
         <motion.div
           className="scene-inner"
           style={{ x: bgX, y: bgY }}
@@ -168,7 +176,7 @@ export default function App() {
             return (
               <motion.div key={mode} className="layer" initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.9, ease: 'easeInOut' }}>
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: reduce ? 0 : 1.0, ease: 'easeOut' }}>
-                  <Storefront src={IMG[mode]} className="art" />
+                  <Storefront src={IMGS[mode]} className="art" />
                 </motion.div>
                 {/* the sign alone, lit first */}
                 <motion.div
@@ -178,7 +186,7 @@ export default function App() {
                   animate={after('sign') ? { opacity: reduce ? 1 : [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
                   transition={{ duration: reduce ? 0 : 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
                 >
-                  <Storefront src={IMG[mode]} className={`art ${mode === 'night' ? 'sign-glow' : ''}`} />
+                  <Storefront src={IMGS[mode]} className={`art ${mode === 'night' ? 'sign-glow' : ''}`} />
                 </motion.div>
               </motion.div>
             )
