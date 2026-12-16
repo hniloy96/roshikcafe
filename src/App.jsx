@@ -97,7 +97,7 @@ export default function App() {
           className="scene-inner"
           initial={false}
           animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
-          transition={{ duration: reduce ? 0 : 1.2, ease: 'easeInOut' }}
+          transition={{ duration: reduce ? 0 : 0.7, ease: 'easeInOut' }}
         >
           {['day', 'night'].map((mode) => {
             const on = (mode === 'night') === night
