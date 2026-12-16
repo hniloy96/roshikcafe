@@ -17,11 +17,11 @@ export default {
   sign: { x: 53, y: 27, width: 34 },
 
   // Clickable walls. `page` is the plain page whose <main> is shown on the wall (and the no-JS link).
-  // x/y/w/h place the hotspot on the storefront art. Stand-in values fit the current photo; with the final
-  // art, menu becomes the left third (corridor entrance) and about the right third (painted wall).
+  // x/y/w/h place the hotspot on the storefront art. Menu = the yellow corridor entrance on the left, About = the painted
+  // nook on the right. Re-check these against the final art.
   // `closeup` is the real photo shown once the camera arrives: keep these as the untouched originals.
   walls: {
-    menu: { label: 'Menu', page: '/menu.html', closeup: '/images/hall.jpg', x: 27, y: 47, w: 25, h: 32 },
+    menu: { label: 'Menu', page: '/menu.html', closeup: '/images/hall.jpg', x: 4, y: 38, w: 19, h: 42 },
     about: { label: 'About us', page: '/about.html', closeup: '/images/about.jpg', x: 56, y: 44, w: 24, h: 30 },
   },
 
