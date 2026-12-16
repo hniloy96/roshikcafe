@@ -68,7 +68,7 @@ function Polaroid({ photo, caption, tilt, className, mx, my }) {
     </Float>
   )
 }
-const PHOTO_TILT = [7, -6, 5]
+const PHOTO_TILT = [-7, -6, 5]
 
 export default function Menu({ mx, my }) {
   const reduce = useReducedMotion()

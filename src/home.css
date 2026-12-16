@@ -348,3 +348,7 @@ html:has(.day), html:has(.day) body { background: #fff; }
   .about { margin-bottom: 18rem; }
 }
 @media (max-width: 899px) { .combos-head { margin-bottom: 4rem; } .combo-photo { width: 100px; top: 24px; } }
+/* same gap above the Combos title as below it; Adda photo tucked in just left of the title */
+.combos-head { padding-top: 18px; }
+.combo-photo { left: auto; right: calc(50% + 6rem); }
+@media (max-width: 899px) { .combos-head { padding-top: 53px; } .combo-photo { left: auto; right: calc(50% + 4.9rem); } }
