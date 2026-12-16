@@ -34,8 +34,6 @@ function useNight() {
     q.addEventListener('change', onChange)
     return () => q.removeEventListener('change', onChange)
   }, [])
-  // tint the phone's browser bars to the photo's sky so they blend in
-  useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#030812' : '#9eaaa9') }, [night])
   const toggle = () => setNight((n) => { localStorage.setItem('theme', n ? 'day' : 'night'); return !n })
   return [night, toggle]
 }
