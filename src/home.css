@@ -277,7 +277,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 899px) { .posters { width: min(440px, 100%); } }
 
 /* Come Visit Us */
-.visit { width: min(980px, 100% - 2rem); margin: 0 auto 4rem; padding: clamp(1.4rem, 3vw, 2.4rem); scroll-margin-top: 1rem;
+.visit { width: min(980px, 100% - 2rem); margin: 0 auto 7rem; padding: clamp(1.4rem, 3vw, 2.4rem); scroll-margin-top: 1rem;
   background: #fff6e2; color: #2a1a10; border: 3px solid #1a0a04; border-radius: 14px; box-shadow: 6px 7px 0 #1a0a04; }
 .visit h2 { margin: 0 0 1.2rem; font: 700 clamp(2.2rem, 6vw, 3.2rem) Atma, sans-serif; line-height: 1; color: #ec4a1c; }
 .visit h3 { margin: 1.4rem 0 .6rem; font: 700 1.4rem Atma, sans-serif; color: #8a5226; }
@@ -367,8 +367,9 @@ html:has(.day), html:has(.day) body { background: #fff; }
 .map iframe.ready { opacity: 1; }
 
 /* footer: credit line, rights, and the photo credits (the patishapta photo's licence requires one) */
-.site-footer { width: min(760px, 100% - 2rem); margin: 0 auto; padding: 1.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.28);
-  text-align: center; color: #fff; font-weight: 600; font-size: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.site-footer { width: min(760px, 100% - 2rem); margin: 0 auto calc(2.4rem + env(safe-area-inset-bottom)); padding: 1.1rem 1.2rem; border-radius: 14px;
+  background: rgba(20,10,4,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  text-align: center; color: #fff6e2; font-weight: 600; font-size: .9rem; }
 .site-footer p { margin: .25rem 0; }
 .site-footer .credit { margin-top: .7rem; font-size: .72rem; font-weight: 500; opacity: .8; }
 .site-footer a { color: inherit; }
@@ -388,4 +389,6 @@ html:has(.day), html:has(.day) body { background: #fff; }
 /* phones: end the background's fade at the visible bottom (Safari hides anything lower behind its bar) */
 @media (max-width: 820px) { .home.revealed { height: 100svh; } }
 @media (min-width: 900px) { .combos { width: min(760px, 100%); margin-inline: auto; } }
-.day .site-footer { color: #3b2a20; text-shadow: 0 1px 6px rgba(255,255,255,.8); border-top-color: rgba(59,42,32,.22); }
+.day .site-footer { background: rgba(255,246,226,.82); color: #3b2a20; }
+/* big and ultra-wide screens: scale the content up so it isn't a thin strip in the middle */
+@media (min-width: 2200px) and (min-height: 1200px) { .page, .site-nav, .theme-toggle { zoom: 1.35; } }
