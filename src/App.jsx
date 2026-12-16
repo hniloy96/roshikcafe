@@ -27,6 +27,10 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 if (location.hash) history.replaceState(null, '', location.pathname + location.search)
 window.scrollTo(0, 0)
 
+// Free-shingara promo on the message sign: shows for one week, then the sign goes back to its usual line by itself.
+const PROMO_END = new Date('2026-12-24T00:00:00+06:00') // end of 23 Dec, Dhaka time
+const promoOn = Date.now() < PROMO_END.getTime()
+
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 // Day/night: the visitor's own choice (remembered), otherwise their system setting.
@@ -236,10 +240,14 @@ export default function App() {
           </motion.span>
         </motion.h1>
         <Menu mx={mx} my={my} />
-        <motion.p className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
+        <motion.div className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
           viewport={{ once: true, margin: '-15% 0px' }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
-          মজার মজার সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span>
-        </motion.p>
+          {promoOn && (
+            <p className="promo"><span className="promo-tag">সীমিত সময়ের অফার</span>
+              মোমো + চা অর্ডার করলেই পাচ্ছেন ১টি শিঙাড়া একদম ফ্রি! মেনুর বাইরের আমাদের এই স্পেশাল আইটেমটি চেখে দেখতে ভুলবেন না।</p>
+          )}
+          <p>{promoOn ? 'আরো মজার মজার' : 'মজার মজার'} সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span></p>
+        </motion.div>
         <About mx={mx} my={my} />
         <footer className="site-footer">
           <p>Site built and maintained by Hamim Niloy</p>

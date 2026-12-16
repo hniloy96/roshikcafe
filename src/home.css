@@ -250,6 +250,9 @@ body.scene-page { margin: 0; }
 .teaser { width: min(760px, 100% - 2rem); margin: 22vh auto 22vh; padding: 1.4rem 1.8rem; text-align: center;
   font: 700 clamp(1.5rem, 4vw, 2.4rem)/1.35 Atma, "Baloo Da 2", sans-serif; color: #1a0a04; background: #f7cf1a;
   border: 3px solid #1a0a04; border-radius: 16px; box-shadow: 6px 7px 0 #1a0a04; }
+.teaser p { margin: 0; }
+.teaser .promo { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 3px dashed rgba(26,10,4,.45); font-size: .82em; color: #b3260b; }
+.promo-tag { display: block; width: fit-content; margin: 0 auto .5rem; padding: .15rem .8rem; border-radius: 999px; background: #1a0a04; color: #f7cf1a; font-size: .6em; letter-spacing: .02em; }
 .address { margin: 0 0 .7rem; font-weight: 700; font-size: 1.05rem; color: #3b2a20; }
 
 /* phones: thumb-sized nav, room for the notch, a soft fade so text doesn't run under the nav, sticker clear of the theme button */
