@@ -5,8 +5,8 @@ export const SECTIONS = [
     id: 'cha', bn: 'চা', en: 'Cha & Coffee', tone: 'blue', photo: '/images/food/cha.webp', caption: 'Cha time!',
     items: [
       { name: 'Milk Tea', price: 20 },
-      { name: 'Lemon Tea', price: 10 },
-      { name: 'Ginger Tea', price: 20 },
+      { name: 'Lemon Tea', price: 20 },
+      { name: 'Ginger Tea', price: 10 },
       { name: 'Special Malai Cha', price: 50 },
       { name: 'Shahi Masala Milk Tea', price: 50 },
       { name: 'Milk Coffee', price: 60 },
