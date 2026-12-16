@@ -334,3 +334,14 @@ html:has(.day) , html:has(.day) body { background: #79695e; }
 .combo-photo { left: max(0px, 10%); right: auto; top: 28px; }
 .combo-photo .polaroid { --tilt: -7deg; }
 @media (max-width: 640px) { .combo-photo { left: 0; right: auto; top: 30px; width: 90px; } }
+
+/* intro: pure black (night) or white (day) behind the lighting sign; the photo covers it once revealed */
+.home:not(.revealed) { background: #fff; }
+.night .home:not(.revealed) { background: #000; }
+
+/* computers: more breathing room between sections, and room for the Adda photo above the combo cards */
+@media (min-width: 900px) {
+  .combos-head { margin-bottom: 4.5rem; }
+  .teaser { margin-block: 34vh; }
+  .about { margin-bottom: 18rem; }
+}
