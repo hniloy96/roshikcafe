@@ -48,3 +48,20 @@ body.scene-page { overflow: hidden; margin: 0; }
   text-shadow: 0 .05em 0 #1a0a04, 0 .1em .25em rgba(0, 0, 0, .4);
   margin-top: .1em;
 }
+
+.home { transition: background-color .9s ease; }
+.layer { position: absolute; inset: 0; }
+.layer > div { position: absolute; inset: 0; }
+
+/* Day/night toggle, top right */
+.theme-toggle {
+  position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 6;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(20, 12, 6, .35); color: #fff;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background-color .3s, transform .2s;
+}
+.theme-toggle:hover { background: rgba(20, 12, 6, .55); transform: scale(1.06); }
+.theme-toggle:focus-visible { outline: 2px solid #f7cf1a; outline-offset: 3px; }
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.day .theme-toggle svg path { fill: currentColor; stroke: none; }

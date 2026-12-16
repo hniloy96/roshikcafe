@@ -15,15 +15,18 @@ const PHASES = ['loading', 'sign', 'reveal', 'title']
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
+// Day/night: the visitor's own choice (remembered), otherwise their system setting.
 function useNight() {
-  const [night, setNight] = useState(() => darkQuery().matches)
+  const saved = () => localStorage.getItem('theme')
+  const [night, setNight] = useState(() => (saved() ? saved() === 'night' : darkQuery().matches))
   useEffect(() => {
     const q = darkQuery()
-    const onChange = (e) => setNight(e.matches)
+    const onChange = (e) => !saved() && setNight(e.matches)
     q.addEventListener('change', onChange)
     return () => q.removeEventListener('change', onChange)
   }, [])
-  return night
+  const toggle = () => setNight((n) => { localStorage.setItem('theme', n ? 'day' : 'night'); return !n })
+  return [night, toggle]
 }
 
 // Real loading progress: downloads the storefront image (90%) and waits for the fonts (10%).
@@ -66,9 +69,9 @@ function Storefront({ src, className }) {
 
 export default function App() {
   const reduce = useReducedMotion()
-  const night = useNight()
-  const src = night ? IMG.night : IMG.day
-  const pct = useLoad(src.webp)
+  const [night, toggleNight] = useNight()
+  const [firstSrc] = useState(() => (night ? IMG.night : IMG.day).webp) // the loader waits for the first picture only
+  const pct = useLoad(firstSrc)
   const [phase, setPhase] = useState('loading')
   const loaded = pct >= 100
 
@@ -94,21 +97,48 @@ export default function App() {
           animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
           transition={{ duration: reduce ? 0 : 1.2, ease: 'easeInOut' }}
         >
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: reduce ? 0 : 1.4, ease: 'easeOut' }}>
-            <Storefront src={src} className="art" />
-          </motion.div>
-          {/* the sign alone, lit first */}
-          <motion.div
-            className="sign-only"
-            style={{ WebkitMaskImage: signMask, maskImage: signMask }}
-            initial={{ opacity: 0 }}
-            animate={after('sign') ? { opacity: reduce ? 1 : [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
-          >
-            <Storefront src={src} className="art sign-glow" />
-          </motion.div>
+          {['day', 'night'].map((mode) => {
+            const on = (mode === 'night') === night
+            // the other picture is only fetched once the intro is done, so the toggle can crossfade to it
+            if (!on && !titled) return null
+            return (
+              <motion.div key={mode} className="layer" initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.9, ease: 'easeInOut' }}>
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: after('reveal') ? 1 : 0 }} transition={{ duration: reduce ? 0 : 1.4, ease: 'easeOut' }}>
+                  <Storefront src={IMG[mode]} className="art" />
+                </motion.div>
+                {/* the sign alone, lit first */}
+                <motion.div
+                  className="sign-only"
+                  style={{ WebkitMaskImage: signMask, maskImage: signMask }}
+                  initial={{ opacity: 0 }}
+                  animate={after('sign') ? { opacity: reduce ? 1 : [0, 0.7, 0.15, 0.9, 0.4, 1] } : { opacity: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.9, times: [0, 0.15, 0.3, 0.5, 0.65, 1] }}
+                >
+                  <Storefront src={IMG[mode]} className={`art ${mode === 'night' ? 'sign-glow' : ''}`} />
+                </motion.div>
+              </motion.div>
+            )
+          })}
         </motion.div>
       </div>
+
+      {titled && (
+        <motion.button
+          className="theme-toggle"
+          onClick={toggleNight}
+          aria-label={night ? 'Switch to day' : 'Switch to night'}
+          title={night ? 'Day' : 'Night'}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 1 }}
+        >
+          {night ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+          )}
+        </motion.button>
+      )}
 
       <AnimatePresence>
         {titled && (
