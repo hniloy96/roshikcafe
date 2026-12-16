@@ -85,17 +85,60 @@ body.scene-page { margin: 0; }
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .3s, transform .2s;
 }
 
-/* Menu on a glass panel over the background */
-.menu { width: min(1000px, 100% - 2rem); margin: 0 auto 6rem; padding: 2.5rem clamp(1rem, 4vw, 3rem) 3rem; border-radius: 24px;
-  background: rgba(255, 250, 242, .82); color: #3b2a20;
-  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
-.night .menu { background: rgba(24, 14, 8, .72); color: #f6ead8; }
-.menu h2 { text-align: center; margin: 0 0 1.75rem; font: 700 clamp(2.4rem, 6vw, 3.6rem) Atma, "Baloo Da 2", sans-serif; color: #ec4a1c; }
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem 3rem; }
-.menu-card h3 { margin: 0 0 .75rem; font: 800 1.35rem "Baloo Da 2", sans-serif; color: #c98b1e; letter-spacing: .02em; }
-.night .menu-card h3 { color: #f7cf1a; }
-.menu-card ul { list-style: none; margin: 0; padding: 0; }
-.menu-card li { display: flex; align-items: baseline; gap: .5rem; padding: .45rem 0; font-size: 1.02rem; }
-.menu-card .dots { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: .35; transform: translateY(-.25em); }
-.menu-card .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Menu: hand-painted wall signs over the blurred café */
+.menu { --ink: #1a0a04; width: min(1080px, 100% - 2rem); margin: 0 auto 6rem; color: #2a1a10; font-family: "Baloo Da 2", sans-serif; }
+.menu-head { position: relative; text-align: center; padding: 2rem 1rem 1rem; }
+.menu-head h2 { margin: 0; font: 700 clamp(3.5rem, 11vw, 6.5rem) Atma, sans-serif; line-height: 1; color: #ec4a1c;
+  -webkit-text-stroke: .03em var(--ink); paint-order: stroke fill; text-shadow: 0 .05em 0 var(--ink); }
+.tagline { margin: .4rem 0 0; font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.5rem); letter-spacing: .04em; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.sticker { position: absolute; right: max(0px, 8%); top: 1.2rem; width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: #f7cf1a; border: 3px solid var(--ink); box-shadow: 3px 4px 0 var(--ink); line-height: 1; }
+.sticker small { font-weight: 700; font-size: .8rem; }
+.sticker b { font-size: 1.7rem; color: #c8351a; }
+
+.menu-jump { position: sticky; top: .75rem; z-index: 5; display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0 2rem; }
+.menu-jump a { padding: .35rem 1rem; border-radius: 999px; background: #fffaf0; color: var(--ink); text-decoration: none; font-weight: 700;
+  border: 2px solid var(--ink); box-shadow: 2px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s; }
+.menu-jump a:hover, .menu-jump a:focus-visible { background: #f7cf1a; transform: translate(-1px, -2px); box-shadow: 3px 5px 0 var(--ink); outline: none; }
+
+.posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; }
+.poster { scroll-margin-top: 4.5rem; padding: 1.3rem 1.4rem 1.1rem; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 6px 0 var(--ink);
+  rotate: var(--tilt); transition: rotate .3s, translate .3s, box-shadow .3s; color: #fff; }
+.poster:hover { rotate: 0deg; translate: 0 -4px; box-shadow: 7px 10px 0 var(--ink); }
+.poster.blue { background: repeating-conic-gradient(from 0deg at 50% 0%, #2f7fd0 0 8deg, #3b8de0 8deg 16deg); }
+.poster.purple { background: #6a3fa0; }
+.poster.green { background: #5f8a2c; }
+.poster h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .8rem; padding-bottom: .5rem; border-bottom: 2px dashed rgba(255,255,255,.5); }
+.poster h3 span { font: 700 2.1rem Atma, sans-serif; color: #f7cf1a; -webkit-text-stroke: .025em var(--ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ink); }
+.poster h3 small { font-family: "Baloo Da 2", sans-serif; font-weight: 800; font-size: .95rem; text-transform: uppercase; letter-spacing: .1em; opacity: .9; }
+.poster ul, .combos { list-style: none; margin: 0; padding: 0; }
+.poster li { display: flex; align-items: baseline; gap: .5rem; padding: .3rem 0; font-size: 1.08rem; font-weight: 600; }
+.poster li em { font-style: normal; font-size: .72rem; font-weight: 700; margin-left: .45rem; padding: .05rem .45rem; border-radius: 999px; background: rgba(255,255,255,.22); vertical-align: .15em; }
+.poster .dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,.55); translate: 0 -.3em; }
+.poster .price, .ticket-price { font-weight: 800; font-variant-numeric: tabular-nums; }
+.poster .price small, .ticket-price small { font-size: .75em; margin-right: .1em; }
+
+.combos-title { scroll-margin-top: 4.5rem; text-align: center; margin: 3.5rem 0 1.5rem; }
+.combos-title span { font: 700 clamp(2.4rem, 7vw, 3.4rem) Atma, sans-serif; color: #f7cf1a; -webkit-text-stroke: .03em var(--ink); paint-order: stroke fill; text-shadow: 0 .05em 0 var(--ink); }
+.combos-title small { display: block; font-family: "Baloo Da 2", sans-serif; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+/* combo = tear-off ticket with a perforated stub */
+.ticket { position: relative; padding: 1.1rem 1.2rem 1rem; background: #fff6e2; border: 2.5px solid var(--ink); border-radius: 10px;
+  box-shadow: 4px 5px 0 var(--ink); transition: transform .25s, box-shadow .25s; }
+.ticket:hover { transform: translateY(-4px) rotate(-.8deg); box-shadow: 6px 9px 0 var(--ink); }
+.ticket h4 { margin: 0; font-family: "Baloo Da 2", sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: #c8351a; padding-right: 3.6rem; }
+.ticket p { margin: .15rem 0 0; font-size: .95rem; color: #5b4636; padding-right: 3rem; min-height: 2.6em; line-height: 1.35; }
+.ticket-price { margin-top: .9rem; padding-top: .6rem; border-top: 2px dashed #c9a777; font-size: 1.7rem; color: var(--ink); }
+.save { position: absolute; top: .7rem; right: .7rem; width: 62px; height: 62px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  font-size: .7rem; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: #c8351a; border: 2.5px dashed #c8351a; rotate: 14deg; background: rgba(255,255,255,.6); }
+.save b { font-size: 1rem; }
+
+.menu-notes { margin: 2.5rem 0 0; text-align: center; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+
+@media (max-width: 640px) {
+  .menu-jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding: .2rem 4rem .5rem 1rem; }
+  .menu-jump a { flex: none; font-size: .9rem; }
+  .sticker { width: 74px; height: 74px; top: .2rem; right: 0; }
+  .sticker b { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) { .poster, .ticket { transition: none; } }
