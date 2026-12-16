@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useTransform } from 'framer-motion'
+import { motion, useTransform } from 'framer-motion'
 import { COMBO_PHOTO, COMBOS, NOTES, SECTIONS } from './menuData.js'
 
 // The menu, styled like the hand-painted signs on the café wall: tilted posters and ticket combos.
@@ -20,7 +20,7 @@ const VINES = {
   },
 }
 function Vine({ kind, className, mx }) {
-  const reduce = useReducedMotion()
+  const reduce = false // the full animation plays for everyone
   const sway = useTransform(mx, (v) => v * 2.5)
   const v = VINES[kind], draw = reduce ? 0 : 1.6
   return (
@@ -56,7 +56,7 @@ function Float({ mx, my, depth, tilt = 0, as = 'div', className, style, children
 
 // a taped-on polaroid photo that floats a little further forward than its poster
 function Polaroid({ photo, caption, tilt, className, mx, my }) {
-  const reduce = useReducedMotion()
+  const reduce = false // the full animation plays for everyone
   return (
     <Float mx={mx} my={my} depth={22} className={`polaroid-wrap ${className}`}>
       <motion.figure className="polaroid" style={{ '--tilt': `${tilt}deg` }}
@@ -71,7 +71,7 @@ function Polaroid({ photo, caption, tilt, className, mx, my }) {
 const PHOTO_TILT = [-7, -6, 5]
 
 export default function Menu({ mx, my }) {
-  const reduce = useReducedMotion()
+  const reduce = false // the full animation plays for everyone
   const inView = (delay = 0, y = 28) => ({
     initial: { opacity: 0, y: reduce ? 0 : y },
     whileInView: { opacity: 1, y: 0 },

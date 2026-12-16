@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import ChaLoader from './ChaLoader.jsx'
 import Menu from './Menu.jsx'
 import About from './About.jsx'
@@ -21,6 +21,11 @@ const PHONE_QUERY = '(orientation: portrait) and (max-width: 820px)'
 // Timeline after loading finishes (seconds): sign lights up, storefront fades in, then blur + title.
 const T = { sign: 0, reveal: 1.0, title: 2.0 }
 const PHASES = ['loading', 'sign', 'reveal', 'title']
+
+// always open at the top (no restored scroll or #section jump), so every visit starts with the intro
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+window.scrollTo(0, 0)
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -86,7 +91,8 @@ function Storefront({ src, className }) {
 }
 
 export default function App() {
-  const reduce = useReducedMotion()
+  // everything plays in full for every visitor, even if their computer is set to "reduce motion"
+  const reduce = false
   const [night, toggleNight] = useNight()
   const [phone] = useState(() => matchMedia(PHONE_QUERY).matches) // picked once at load so the intro never swaps pictures midway
   const IMGS = phone ? IMG_PHONE : IMG, SIGNP = phone ? SIGN_PHONE : SIGN
@@ -114,7 +120,6 @@ export default function App() {
   const mx = useSpring(0, { stiffness: 45, damping: 22 }), my = useSpring(0, { stiffness: 45, damping: 22 })
   const SX = 0.38, SY = 0.5 // how far things move: kept small, sideways smallest
   useEffect(() => {
-    if (reduce) return
     if (matchMedia('(pointer: fine)').matches) {
       const move = (e) => { mx.set(((e.clientX / innerWidth) * 2 - 1) * SX); my.set(((e.clientY / innerHeight) * 2 - 1) * SY) }
       addEventListener('pointermove', move)
@@ -134,8 +139,10 @@ export default function App() {
     const ask = () => DeviceOrientationEvent.requestPermission?.().catch(() => {})
     addEventListener('touchend', ask, { once: true })
     return () => { removeEventListener('deviceorientation', tilt); removeEventListener('touchend', ask) }
-  }, [reduce])
-  const bgX = useTransform(mx, (v) => v * -12), bgY = useTransform(my, (v) => v * -8)
+  }, [])
+  // Safari redraws the big blurred storefront on every move, which made it lag; there the background stays still
+  const [safari] = useState(() => /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent))
+  const bgX = useTransform(mx, (v) => (safari ? 0 : v * -12)), bgY = useTransform(my, (v) => (safari ? 0 : v * -8))
   const titleX = useTransform(mx, (v) => v * 18), titleY = useTransform(my, (v) => v * 12)
   const titleRY = useTransform(mx, (v) => v * 8), titleRX = useTransform(my, (v) => v * -6)
 
@@ -234,6 +241,11 @@ export default function App() {
           মজার মজার সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span>
         </motion.p>
         <About mx={mx} my={my} />
+        <footer className="site-footer">
+          <p>Site built and maintained by Hamim Niloy</p>
+          <p>© {new Date().getFullYear()} Roshik Café. All rights reserved.</p>
+          <p className="credit">Photos: patishapta by <a href="https://commons.wikimedia.org/wiki/File:Patishapta_with_kheer_-_Berhampore_01.jpg" target="_blank" rel="noreferrer">Random4556</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>); other food photos via Unsplash.</p>
+        </footer>
       </main>
     )}
 

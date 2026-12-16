@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useTransform } from 'framer-motion'
+import { motion, useTransform } from 'framer-motion'
 
 // Where the map points. Put the café's address or a Google Maps place name here; empty shows a placeholder.
 // The address shown above the map (placeholder for now).
@@ -23,7 +23,7 @@ const SIGNATURE = '— জুলিয়া আমিন'
 
 // one layer of the photo collage; depth = how far it drifts with the mouse
 function Layer({ mx, my, depth, name, children, delay = 0 }) {
-  const reduce = useReducedMotion()
+  const reduce = false // the full animation plays for everyone
   const x = useTransform(mx, (v) => v * depth), y = useTransform(my, (v) => v * depth * 0.7)
   return (
     <motion.div className={`clayer clayer-${name}`} style={{ x, y }}
@@ -52,7 +52,7 @@ const Leaf = () => (
 )
 
 export default function About({ mx, my }) {
-  const reduce = useReducedMotion()
+  const reduce = false // the full animation plays for everyone
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Dhaka' })
   return (
     <>
@@ -116,7 +116,6 @@ export default function About({ mx, my }) {
             )}
           </div>
         </div>
-        <p className="credit">Patishapta photo: <a href="https://commons.wikimedia.org/wiki/File:Patishapta_with_kheer_-_Berhampore_01.jpg" target="_blank" rel="noreferrer">Random4556</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
     </motion.section>
     </>
   )
