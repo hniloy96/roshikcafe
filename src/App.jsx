@@ -145,7 +145,7 @@ export default function App() {
     return () => { removeEventListener('deviceorientation', tilt); removeEventListener('touchend', ask) }
   }, [])
   // Safari redraws the big blurred storefront on every move, which made it lag; there the background stays still
-  const [safari] = useState(() => /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent))
+  const [safari] = useState(() => matchMedia('(pointer: fine)').matches && /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)) // Mac Safari only; iPhones keep the tilt
   const bgX = useTransform(mx, (v) => (safari ? 0 : v * -12)), bgY = useTransform(my, (v) => (safari ? 0 : v * -8))
   const titleX = useTransform(mx, (v) => v * 18), titleY = useTransform(my, (v) => v * 12)
   const titleRY = useTransform(mx, (v) => v * 8), titleRX = useTransform(my, (v) => v * -6)
