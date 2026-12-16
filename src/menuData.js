@@ -23,7 +23,6 @@ export const SECTIONS = [
       { name: 'Chicken Nuggets', qty: '5 pcs', price: 100 },
       { name: 'Chicken Chop', price: 50 },
       { name: 'Chicken Veg Roll', price: 50 },
-      { name: 'Shingara', price: 25 },
       { name: 'Naga Mini Shingara', qty: '5 pcs', price: 40 },
       { name: 'Mini Somucha', qty: '5 pcs', price: 40 },
     ],
@@ -51,7 +50,7 @@ export const COMBO_PHOTO = { photo: '/images/food/combo.webp', caption: 'Adda ti
 
 // price = the items added up, minus about 10%; save = the real difference
 export const COMBOS = [
-  { name: 'Cha + Shingara', what: 'Milk tea + 1 shingara', price: 40, save: 5 },
+  { name: 'Cha + Mini Shingara', what: 'Milk tea + naga mini shingara (5 pcs)', price: 55, save: 5 },
   { name: 'Breakfast Plate', what: 'Aloo paratha + milk tea', price: 70, save: 10 },
   { name: 'Momo + Cha', what: 'Steamed chicken momo (5 pcs) + milk tea', price: 125, save: 15 },
   { name: 'Malai Moment', what: 'Special malai cha + mini somucha (5 pcs)', price: 80, save: 10 },
