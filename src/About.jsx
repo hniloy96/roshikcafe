@@ -2,12 +2,12 @@ import { motion, useTransform } from 'framer-motion'
 
 // Where the map points. Put the café's address or a Google Maps place name here; empty shows a placeholder.
 // The address shown above the map (placeholder for now).
-export const ADDRESS = 'House: 19 Road: 3, Dhaka 1229, Bangladesh'
+export const ADDRESS = 'House: 19 Road: 3 Nikunja 2, Dhaka 1229, Bangladesh'
 // Opening hours, top to bottom as shown.
 export const HOURS = [
-  ['Saturday', '12.30 PM – 11.30 PM'], ['Sunday', '12.30 PM – 11.30 PM'], ['Monday', '12.30 PM – 11.30 PM'],
-  ['Tuesday', '12.30 PM – 11.30 PM'], ['Wednesday', '12.30 PM – 11.30 PM'], ['Thursday', '12.30 PM – 11.30 PM'],
-  ['Friday', '3.30 PM – 12.00 AM'],
+  ['Saturday', '12.00 PM – 11.00 PM'], ['Sunday', '12.00 PM – 11.00 PM'], ['Monday', '12.00 PM – 11.00 PM'],
+  ['Tuesday', '12.00 PM – 11.00 PM'], ['Wednesday', '12.00 PM – 11.00 PM'], ['Thursday', '12.00 PM – 11.00 PM'],
+  ['Friday', '3.00 PM – 12.00 AM'],
 ]
 export const MAP_PLACE = '23.829250,90.417639' // 23°49'45.3"N 90°25'03.5"E
 
