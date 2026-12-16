@@ -2,8 +2,8 @@
 body.scene-page { overflow: hidden; background: #0e1016; }
 
 .stage {
-  --fog: rgba(255, 255, 255, .72);
-  --sky: #dfe3e6;
+  --fog: rgba(255, 255, 255, .6);
+  --sky: #9c9b99;
   --light: rgba(255, 244, 214, .35);
   position: fixed; inset: 0; overflow: hidden;
   perspective: 1400px;
@@ -11,8 +11,8 @@ body.scene-page { overflow: hidden; background: #0e1016; }
   transition: background 1.2s;
 }
 .stage.night {
-  --fog: rgba(140, 156, 186, .32);
-  --sky: #0e1016;
+  --fog: rgba(150, 140, 130, .22);
+  --sky: #15110e;
   --light: rgba(255, 190, 110, .28);
 }
 
@@ -38,7 +38,8 @@ body.scene-page { overflow: hidden; background: #0e1016; }
   transition: opacity 1.2s;
 }
 .fog-front { opacity: .8; background-size: 2400px 100%; background-position-y: 20%; animation-duration: 60s; animation-direction: reverse; }
-.night .fog-front { opacity: .6; }
+.night .fog-front { opacity: .45; }
+.night .fog-back { opacity: .6; }
 .haze { background: linear-gradient(to top, var(--fog) 0%, transparent 45%), radial-gradient(ellipse at 50% 45%, transparent 35%, var(--sky) 110%); transition: background 1.2s; }
 @keyframes drift { to { background-position-x: 1800px; } }
 .fog-front { animation-name: drift-front; }

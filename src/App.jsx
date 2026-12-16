@@ -76,7 +76,9 @@ export default function App() {
   }
 
   // Scene box: covers the screen at the art's aspect ratio, so % positions line up with the image.
-  const sceneW = Math.max(vp.w, vp.h * scene.aspect) * OVERSCAN
+  // The art is wider than most screens: cap how much of its width is cropped so both walls stay on
+  // screen (the sky colour and fog fill any space above/below). Phones crop more to keep it readable.
+  const sceneW = Math.max(vp.w, Math.min(vp.h * scene.aspect, vp.w * (vp.w < 700 ? 1.6 : 1.05))) * OVERSCAN
   const sceneH = sceneW / scene.aspect
   const box = { width: sceneW, height: sceneH, left: (vp.w - sceneW) / 2, top: (vp.h - sceneH) / 2 }
 
