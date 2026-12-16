@@ -11,7 +11,7 @@ const ASPECT = 3840 / 2161
 // Where the round lit sign sits in the storefront image: centre as % of width/height, radius as % of width.
 const SIGN = { x: 50.5, y: 19.4, r: 8.4 }
 // Timeline after loading finishes (seconds): sign lights up, storefront fades in, then blur + title.
-const T = { sign: 0, reveal: 1.0, title: 2.6 }
+const T = { sign: 0, reveal: 0.9, title: 1.8 }
 const PHASES = ['loading', 'sign', 'reveal', 'title']
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
@@ -97,7 +97,7 @@ export default function App() {
           className="scene-inner"
           initial={false}
           animate={{ filter: titled ? `blur(10px) brightness(${night ? 0.55 : 0.8})` : 'blur(0px) brightness(1)', scale: titled ? 1.04 : 1 }}
-          transition={{ duration: reduce ? 0 : 1.2, ease: 'easeInOut' }}
+          transition={{ duration: reduce ? 0 : 0.9, ease: 'easeInOut' }}
         >
           {['day', 'night'].map((mode) => {
             const on = (mode === 'night') === night
@@ -148,7 +148,7 @@ export default function App() {
             className="title"
             initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.15, ease: [0.2, 0.7, 0.2, 1] }}
           >
             <span className="bn" lang="bn" aria-hidden="true">রসিক</span>
             <span className="en" aria-hidden="true">CAFÉ</span>
