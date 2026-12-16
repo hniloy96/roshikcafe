@@ -38,15 +38,24 @@ function useNight() {
   return [night, toggle]
 }
 
-// Real loading progress: downloads the storefront image (90%) and waits for the fonts (10%).
-function useLoad(src) {
+// Everything else the page shows, fetched and decoded behind the loader so nothing pops in later.
+const EXTRAS = ['cha', 'snacks', 'pitha', 'combo'].map((f) => `/images/food/${f}.webp`)
+  .concat('/images/about/julia.webp', '/images/logo-256.png')
+const FONTS = [['700 1em Atma', 'রসিক'], ['800 1em "Baloo Da 2"', 'CAFÉ'], ['700 1em "Baloo Da 2"', 'মেনু Menu']]
+
+// Real loading progress: the storefront image (70%), the other pictures (20%) and the fonts (10%).
+function useLoad(src, other) {
   const [pct, setPct] = useState(0)
   useEffect(() => {
-    let live = true, img = 0, fonts = 0
-    const report = () => live && setPct(Math.round(img * 90 + fonts * 10))
-    // fonts are only fetched when used, so ask for the title fonts now
-    Promise.all([document.fonts.load('700 1em Atma', 'রসিক'), document.fonts.load('800 1em "Baloo Da 2"', 'CAFÉ')])
-      .catch(() => {}).then(() => { fonts = 1; report() })
+    let live = true, img = 0, fonts = 0, extras = 0
+    const report = () => live && setPct(Math.round(img * 70 + extras * 20 + fonts * 10))
+    // fonts are only fetched when used, so ask for them now
+    Promise.all(FONTS.map(([f, t]) => document.fonts.load(f, t))).catch(() => {}).then(() => { fonts = 1; report() })
+    const list = EXTRAS.concat(other)
+    let done = 0
+    list.forEach((s) => { const i = new Image(); i.src = s; i.decode().catch(() => {}).then(() => { extras = ++done / list.length; report() }) })
+    // a slow extra picture or font never holds the site back for more than 8 seconds
+    const t = setTimeout(() => { extras = fonts = 1; report() }, 8000)
     ;(async () => {
       try {
         const res = await fetch(src)
@@ -62,8 +71,8 @@ function useLoad(src) {
       } catch { /* the <img> will still try to load it */ }
       img = 1; report()
     })()
-    return () => { live = false }
-  }, [src])
+    return () => { live = false; clearTimeout(t) }
+  }, [src, other])
   return pct
 }
 
@@ -82,7 +91,8 @@ export default function App() {
   const [phone] = useState(() => matchMedia(PHONE_QUERY).matches) // picked once at load so the intro never swaps pictures midway
   const IMGS = phone ? IMG_PHONE : IMG, SIGNP = phone ? SIGN_PHONE : SIGN
   const [firstSrc] = useState(() => (night ? IMGS.night : IMGS.day).webp) // the loader waits for the first picture only
-  const pct = useLoad(firstSrc)
+  const [otherSrc] = useState(() => (night ? IMGS.day : IMGS.night).webp) // the other theme too, so the toggle never flashes
+  const pct = useLoad(firstSrc, otherSrc)
   const [phase, setPhase] = useState('loading')
   const [poured, setPoured] = useState(false)
   const loaded = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before the intro starts

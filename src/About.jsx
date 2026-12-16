@@ -75,7 +75,7 @@ export default function About({ mx, my }) {
         </Layer>
         <Layer mx={mx} my={my} depth={18} name="photo" delay={0.1}>
           <figure className="polaroid big">
-            <img src="/images/about/julia.webp" alt="Julia Amin, who started Roshik Cafe, sipping milk tea from a small glass" width="720" height="900" loading="lazy" />
+            <img src="/images/about/julia.webp" alt="Julia Amin, who started Roshik Cafe, sipping milk tea from a small glass" width="720" height="900" decoding="async" />
             <figcaption>Julia Amin</figcaption>
           </figure>
         </Layer>
@@ -107,7 +107,8 @@ export default function About({ mx, my }) {
           <div className="map">
             {MAP_PLACE ? (
               <>
-                <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+                  onLoad={(e) => e.currentTarget.classList.add('ready')} />
                 <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_PLACE)}`} target="_blank" rel="noreferrer">📍 Open in Google Maps</a>
               </>
             ) : (

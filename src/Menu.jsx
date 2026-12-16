@@ -62,7 +62,7 @@ function Polaroid({ photo, caption, tilt, className, mx, my }) {
       <motion.figure className="polaroid" style={{ '--tilt': `${tilt}deg` }}
         initial={{ opacity: 0, scale: reduce ? 1 : 0.6, rotate: reduce ? 0 : tilt * 3 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
         viewport={{ once: true }} transition={{ type: 'spring', stiffness: 160, damping: 14, delay: reduce ? 0 : 0.5 }}>
-        <img src={photo} alt="" loading="lazy" width="800" height="800" />
+        <img src={photo} alt="" decoding="async" width="800" height="800" />
         <figcaption>{caption}</figcaption>
       </motion.figure>
     </Float>
