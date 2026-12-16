@@ -1,6 +1,8 @@
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
 
 // Where the map points. Put the café's address or a Google Maps place name here; empty shows a placeholder.
+// The address shown above the map (placeholder for now).
+export const ADDRESS = 'House: 19 Road: 3, Dhaka 1229, Bangladesh'
 export const MAP_PLACE = '23.829250,90.417639' // 23°49'45.3"N 90°25'03.5"E
 
 // Julia's words, exactly as written. One string per paragraph.
@@ -76,6 +78,7 @@ export default function About({ mx, my }) {
           <p className="signature">{SIGNATURE}</p>
         </div>
         <div className="map">
+          <p className="address"><span aria-hidden="true">📍</span> {ADDRESS}</p>
           {MAP_PLACE ? (
             <>
               <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

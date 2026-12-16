@@ -247,3 +247,4 @@ body.scene-page { margin: 0; }
 .teaser { width: min(760px, 100% - 2rem); margin: 22vh auto 22vh; padding: 1.4rem 1.8rem; text-align: center;
   font: 700 clamp(1.5rem, 4vw, 2.4rem)/1.35 Atma, "Baloo Da 2", sans-serif; color: #1a0a04; background: #f7cf1a;
   border: 3px solid #1a0a04; border-radius: 16px; box-shadow: 6px 7px 0 #1a0a04; }
+.address { margin: 0 0 .7rem; font-weight: 700; font-size: 1.05rem; color: #3b2a20; }
