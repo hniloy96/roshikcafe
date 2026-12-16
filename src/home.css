@@ -104,7 +104,7 @@ body.scene-page { margin: 0; }
 .poster.blue { background: repeating-conic-gradient(from 0deg at 50% 0%, #2f7fd0 0 8deg, #3b8de0 8deg 16deg); }
 .poster.purple { background: #6a3fa0; }
 .poster.green { background: #5f8a2c; }
-.poster h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .8rem; padding-bottom: .5rem; border-bottom: 2px dashed rgba(255,255,255,.5); }
+.poster h3 { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; padding-right: 6.5rem; margin: 0 0 .8rem; padding-bottom: .5rem; border-bottom: 2px dashed rgba(255,255,255,.5); }
 .poster h3 span { font: 700 2.1rem Atma, sans-serif; color: #f7cf1a; -webkit-text-stroke: .025em var(--ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ink); }
 .poster h3 small { font-family: "Baloo Da 2", sans-serif; font-weight: 800; font-size: .95rem; text-transform: uppercase; letter-spacing: .1em; opacity: .9; }
 .poster ul, .combos { list-style: none; margin: 0; padding: 0; }
@@ -176,3 +176,20 @@ body.scene-page { margin: 0; }
 .about dt { font-weight: 800; color: #8a5226; } .about dd { margin: 0; }
 .map-slot { display: grid; place-items: center; height: 220px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; }
 #menu { scroll-margin-top: 4rem; }
+
+/* polaroid stand-in photos, taped to the posters */
+.posters { margin-top: 5.5rem; row-gap: 6.5rem; }
+.poster-wrap { position: relative; }
+.polaroid-wrap { position: absolute; z-index: 2; top: -92px; width: clamp(104px, 11vw, 132px); }
+.polaroid-wrap.right { right: -10px; } .polaroid-wrap.left { left: -10px; }
+.polaroid { margin: 0; padding: 7px 7px 0; background: #fffdf7; border-radius: 3px; rotate: var(--tilt);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: rotate .3s, scale .3s; }
+.polaroid:hover { rotate: 0deg; scale: 1.08; }
+.polaroid::before { content: ''; position: absolute; top: -9px; left: 50%; width: 46%; height: 18px; translate: -50% 0; rotate: -4deg;
+  background: rgba(247, 207, 26, .75); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { padding: .3rem 0 .4rem; text-align: center; font: 700 .95rem Atma, sans-serif; color: #3b2a20; }
+.combos-head { position: relative; }
+.combo-photo { top: -10px; right: max(0px, 12%); }
+@media (max-width: 640px) { .combo-photo { right: 0; width: 96px; } }
+@media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }

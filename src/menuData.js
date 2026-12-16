@@ -1,7 +1,8 @@
 // The menu. Change prices here: everything on the page reads from this file. Prices are in taka.
+// photo: a square picture in public/images/food (stand-ins for now, see CREDITS.md there); caption: the note under it.
 export const SECTIONS = [
   {
-    id: 'cha', bn: 'চা', en: 'Cha', tone: 'blue',
+    id: 'cha', bn: 'চা', en: 'Cha', tone: 'blue', photo: '/images/food/cha.webp', caption: 'Cha time!',
     items: [
       { name: 'Milk Tea', price: 20 },
       { name: 'Lemon Tea', price: 10 },
@@ -12,7 +13,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'snacks', bn: 'নাশতা', en: 'Snacks', tone: 'purple',
+    id: 'snacks', bn: 'নাশতা', en: 'Snacks', tone: 'purple', photo: '/images/food/snacks.webp', caption: 'Crunchy!',
     items: [
       { name: 'Momo', qty: '5 pcs', price: 120 },
       { name: 'Chicken Nuggets', qty: '5 pcs', price: 100 },
@@ -26,7 +27,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'pitha', bn: 'শীতের পিঠা', en: 'Winter Pitha', tone: 'green',
+    id: 'pitha', bn: 'শীতের পিঠা', en: 'Winter Pitha', tone: 'green', photo: '/images/food/pitha.webp', caption: 'Winter treats',
     items: [
       { name: 'Nokshi Pitha', price: 50 },
       { name: 'Puli Pitha', price: 25 },
@@ -34,6 +35,8 @@ export const SECTIONS = [
     ],
   },
 ]
+
+export const COMBO_PHOTO = { photo: '/images/food/combo.webp', caption: 'Adda time' }
 
 export const COMBOS = [
   { name: 'Cha + Shingara', what: 'Milk tea + 1 shingara', price: 60, save: 10 },

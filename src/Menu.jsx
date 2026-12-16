@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
-import { COMBOS, NOTES, SECTIONS } from './menuData.js'
+import { COMBO_PHOTO, COMBOS, NOTES, SECTIONS } from './menuData.js'
 
 // The menu, styled like the hand-painted signs on the café wall: tilted posters and ticket combos.
 // mx / my: mouse position (-1..1, springy) from App; each layer moves by its own depth for a gentle parallax.
@@ -38,6 +38,22 @@ function Float({ mx, my, depth, tilt = 0, as = 'div', className, style, children
   return <M className={className} style={{ ...style, x, y, rotateX, rotateY }} {...rest}>{children}</M>
 }
 
+// a taped-on polaroid photo that floats a little further forward than its poster
+function Polaroid({ photo, caption, tilt, className, mx, my }) {
+  const reduce = useReducedMotion()
+  return (
+    <Float mx={mx} my={my} depth={22} className={`polaroid-wrap ${className}`}>
+      <motion.figure className="polaroid" style={{ '--tilt': `${tilt}deg` }}
+        initial={{ opacity: 0, scale: reduce ? 1 : 0.6, rotate: reduce ? 0 : tilt * 3 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true }} transition={{ type: 'spring', stiffness: 160, damping: 14, delay: reduce ? 0 : 0.5 }}>
+        <img src={photo} alt="" loading="lazy" width="800" height="800" />
+        <figcaption>{caption}</figcaption>
+      </motion.figure>
+    </Float>
+  )
+}
+const PHOTO_TILT = [7, -6, 5]
+
 export default function Menu({ mx, my }) {
   const reduce = useReducedMotion()
   const inView = (delay = 0, y = 28) => ({
@@ -68,7 +84,8 @@ export default function Menu({ mx, my }) {
         <Vine kind="side" className="vine-side left" mx={mx} />
         <Vine kind="side" className="vine-side right" mx={mx} />
         {SECTIONS.map((s, i) => (
-          <Float key={s.id} mx={mx} my={my} depth={8 + i * 5} tilt={3}>
+          <Float key={s.id} mx={mx} my={my} depth={8 + i * 5} tilt={3} className="poster-wrap">
+            {s.photo && <Polaroid photo={s.photo} caption={s.caption} tilt={PHOTO_TILT[i % 3]} className="right" mx={mx} my={my} />}
             <motion.article id={s.id} className={`poster ${s.tone}`} style={{ '--tilt': `${TILT[i % TILT.length]}deg` }} {...inView(i * 0.08, 40)}>
               <h3><span lang="bn">{s.bn}</span><small>{s.en}</small></h3>
               <ul>
@@ -85,7 +102,10 @@ export default function Menu({ mx, my }) {
         ))}
       </div>
 
-      <motion.h3 id="combos" className="combos-title" {...inView()}><span lang="bn">কম্বো</span> <small>Combos</small></motion.h3>
+      <div className="combos-head">
+        <motion.h3 id="combos" className="combos-title" {...inView()}><span lang="bn">কম্বো</span> <small>Combos</small></motion.h3>
+        <Polaroid {...COMBO_PHOTO} tilt={-7} className="combo-photo" mx={mx} my={my} />
+      </div>
       <div className="combos">
         {COMBOS.map((c, i) => (
           <Float key={c.name} mx={mx} my={my} depth={6 + (i % 3) * 4} tilt={2}>
