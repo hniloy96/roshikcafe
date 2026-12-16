@@ -31,6 +31,11 @@ body.scene-page { overflow: hidden; margin: 0; }
 .night .cha .glass path { stroke: #c9d2d6; }
 .cha .stream { fill: none; stroke: #b47a42; stroke-linecap: round; }
 .cha .splash { fill: #ecd0a0; }
+.cha .steam path { fill: none; stroke: #bdb6ad; stroke-width: 2.2; stroke-linecap: round; animation: steam 1.6s ease-out infinite; }
+.cha .steam path + path { animation-delay: .8s; }
+.night .cha .steam path { stroke: #e8e2da; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px) scaleY(.7); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-10px) scaleY(1.1); } }
+@media (prefers-reduced-motion: reduce) { .cha .steam path { animation: none; opacity: .5; } }
 .pct { margin: 0; font: 600 1rem var(--sans); letter-spacing: .1em; color: #888; font-variant-numeric: tabular-nums; }
 
 /* Title over the blurred storefront, lettered like the logo */

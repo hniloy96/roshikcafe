@@ -26,14 +26,15 @@ function glassAt(i, lifted, level, tilt = 0) {
 
 export default function ChaLoader({ pct, onDone }) {
   const [t, setT] = useState(0)
-  const done = useRef(false), start = useRef(null), pctRef = useRef(pct)
+  const done = useRef(false), last = useRef(null), clock = useRef(0), pctRef = useRef(pct)
   pctRef.current = pct
 
   useEffect(() => {
     let raf
     const tick = (now) => {
-      start.current ??= now
-      const s = (now - start.current) / 1000
+      // advance at most 50ms a frame, so a paused or background tab never skips the pours
+      clock.current += Math.min(0.05, (now - (last.current ?? now)) / 1000); last.current = now
+      const s = clock.current
       const k = Math.floor(s / POUR)
       // stop at the end of a pour once loaded and enough pours are done
       if (k >= MIN_POURS && pctRef.current >= 100) {
@@ -87,12 +88,26 @@ export default function ChaLoader({ pct, onDone }) {
         <>
           <path className="stream" strokeWidth={mix(4.5, 1.2, flow)}
             d={`M${S.lip[0]},${S.lip[1]} Q${midX + (src === 0 ? 10 : -10)},${S.lip[1] + 6} ${landX},${D.surf}`} />
+          <g className="steam" transform={`translate(${midX} ${(S.lip[1] + D.surf) / 2 - 6})`} opacity={0.6}>
+            <path d="M0,0 c-5,-8 5,-13 0,-22 c-4,-7 3,-10 1,-15" />
+          </g>
           {[0, 1, 2].map((j) => {
             const ph = (t * 7 + j / 3) % 1
             return <circle key={j} className="splash" r={1.8 - ph * 1.2} cx={landX + (j - 1) * 6 * ph} cy={D.surf - 5 * Math.sin(ph * Math.PI)} opacity={1 - ph} />
           })}
         </>
       )}
+
+      {/* steam rising from the hot tea, strongest from the fuller, upright glass */}
+      {g.map((G, i) => {
+        const o = (G.level / FULL) * (1 - Math.min(1, Math.abs(G.r) / 40))
+        return o > 0.05 && (
+          <g key={'s' + i} className="steam" transform={`translate(${G.x} ${Math.min(G.surf, G.y) - 8})`} opacity={o}>
+            <path d="M-9,0 c-6,-9 6,-15 0,-25 c-5,-8 4,-12 1,-18" />
+            <path d="M7,-2 c-6,-9 6,-15 0,-25 c-5,-8 4,-12 1,-18" />
+          </g>
+        )
+      })}
 
       {g.map((G, i) => (
         <g key={i} className="glass" transform={`translate(${G.x} ${G.y}) rotate(${G.r})`}>
