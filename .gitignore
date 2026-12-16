@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# original photos; web copies live in public/images
+Assets/
