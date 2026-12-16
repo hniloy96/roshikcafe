@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import ChaLoader from './ChaLoader.jsx'
 import './home.css'
 
 const IMG = {
@@ -73,12 +74,13 @@ export default function App() {
   const [firstSrc] = useState(() => (night ? IMG.night : IMG.day).webp) // the loader waits for the first picture only
   const pct = useLoad(firstSrc)
   const [phase, setPhase] = useState('loading')
-  const loaded = pct >= 100
+  const [poured, setPoured] = useState(false)
+  const loaded = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before the intro starts
 
   useEffect(() => {
     if (!loaded) return
     if (reduce) { setPhase('title'); return }
-    const at = (p, s) => setTimeout(() => setPhase(p), 500 + s * 1000) // 0.5s for the logo to finish filling
+    const at = (p, s) => setTimeout(() => setPhase(p), 450 + s * 1000) // let the full glass settle first
     const timers = [at('sign', T.sign), at('reveal', T.reveal), at('title', T.title)]
     return () => timers.forEach(clearTimeout)
   }, [loaded, reduce])
@@ -159,17 +161,7 @@ export default function App() {
       <AnimatePresence>
         {phase === 'loading' && (
           <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="loader-logo">
-              <img className="empty" src="/images/logo-512.png" alt="" />
-              <motion.img
-                className="full"
-                src="/images/logo-512.png"
-                alt=""
-                initial={{ clipPath: 'inset(100% 0 0 0)' }}
-                animate={{ clipPath: `inset(${100 - pct}% 0 0 0)` }}
-                transition={{ duration: reduce ? 0 : 0.4, ease: 'easeOut' }}
-              />
-            </div>
+            <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
             <p className="pct">{pct}%</p>
           </motion.div>
         )}
