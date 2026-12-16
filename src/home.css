@@ -281,3 +281,21 @@ html, body { overflow-x: clip; }
 .hours th { font-weight: 700; } .hours td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hours tr.today { background: #f7cf1a; } .hours tr.today th::after { content: ' · today'; font-weight: 600; font-size: .85em; }
 @media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } .visit .map iframe { height: 250px; } }
+
+/* phones: never show white behind the page, even when the browser bars slide away */
+html, body { background: #1a0a04; overscroll-behavior: none; }
+.home { height: 100vh; height: 100lvh; inset: 0 0 auto; }
+.scene { --w: max(100vw, calc(100lvh * var(--aspect))); }
+
+/* portrait phones: show much more of the shop, over a blurred copy that fills the rest of the screen */
+@media (orientation: portrait) and (max-width: 820px) {
+  .home::before { content: ''; position: absolute; inset: -6%; background: url(/images/storefront-day.webp) center / cover;
+    filter: blur(18px) brightness(.55); }
+  .night .home::before { background-image: url(/images/storefront-night.webp); }
+  .scene { --w: min(calc(100lvh * var(--aspect)), 200vw); top: 46%;
+    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+  .polaroid-wrap.right { right: 0; }
+}
+@media (max-width: 640px) {
+  .title { padding-top: calc(4.5rem + env(safe-area-inset-top)); box-sizing: border-box; }
+}
