@@ -37,7 +37,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'drinks', bn: 'ঠান্ডা', en: 'Drinks', tone: 'red',
+    id: 'drinks', bn: 'ঠান্ডা', en: 'Drinks', tone: 'red', photo: '/images/food/thanda.webp', caption: 'Thanda!',
     items: [
       { name: 'Water', qty: '500 ml', price: 20 },
       { name: 'Coke', price: '25 / 30' },

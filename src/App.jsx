@@ -44,7 +44,7 @@ function useNight() {
 }
 
 // Everything else the page shows, fetched and decoded behind the loader so nothing pops in later.
-const EXTRAS = ['cha', 'snacks', 'pitha', 'combo'].map((f) => `/images/food/${f}.webp`)
+const EXTRAS = ['cha', 'snacks', 'pitha', 'combo', 'thanda'].map((f) => `/images/food/${f}.webp`)
   .concat('/images/about/julia.webp', '/images/logo-256.png')
 const FONTS = [['700 1em Atma', 'রসিক'], ['800 1em "Baloo Da 2"', 'CAFÉ'], ['700 1em "Baloo Da 2"', 'মেনু Menu']]
 
