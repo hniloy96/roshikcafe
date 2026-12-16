@@ -1,0 +1,139 @@
+/* Storefront scene. Shared page styles (fonts, colours, menu/about layout) come from public/css/style.css. */
+body.scene-page { overflow: hidden; background: #0e1016; }
+
+.stage {
+  --fog: rgba(255, 255, 255, .72);
+  --sky: #dfe3e6;
+  --light: rgba(255, 244, 214, .35);
+  position: fixed; inset: 0; overflow: hidden;
+  perspective: 1400px;
+  background: var(--sky);
+  transition: background 1.2s;
+}
+.stage.night {
+  --fog: rgba(140, 156, 186, .32);
+  --sky: #0e1016;
+  --light: rgba(255, 190, 110, .28);
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Camera and layers */
+.camera { position: absolute; inset: 0; transform-style: preserve-3d; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.scene { position: absolute; }
+.base .scene { pointer-events: auto; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+
+/* Fog: soft blobs that drift sideways forever */
+.fog {
+  inset: -20%;
+  background-image:
+    radial-gradient(ellipse 22% 26% at 15% 70%, var(--fog), transparent 70%),
+    radial-gradient(ellipse 18% 20% at 45% 55%, var(--fog), transparent 70%),
+    radial-gradient(ellipse 26% 24% at 80% 78%, var(--fog), transparent 70%);
+  background-size: 1800px 100%;
+  background-repeat: repeat-x;
+  animation: drift 90s linear infinite;
+  transition: opacity 1.2s;
+}
+.fog-front { opacity: .8; background-size: 2400px 100%; background-position-y: 20%; animation-duration: 60s; animation-direction: reverse; }
+.night .fog-front { opacity: .6; }
+.haze { background: linear-gradient(to top, var(--fog) 0%, transparent 45%), radial-gradient(ellipse at 50% 45%, transparent 35%, var(--sky) 110%); transition: background 1.2s; }
+@keyframes drift { to { background-position-x: 1800px; } }
+.fog-front { animation-name: drift-front; }
+@keyframes drift-front { to { background-position-x: 2400px; } }
+
+/* Soft light that follows the mouse */
+.cursor-light {
+  position: fixed; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, var(--light), transparent 65%);
+  mix-blend-mode: screen; pointer-events: none;
+}
+@media (hover: none) { .cursor-light { display: none; } }
+
+/* Clickable walls */
+.hotspot {
+  position: absolute; display: grid; place-items: center; border-radius: 14px;
+  text-decoration: none; transition: box-shadow .35s, background .35s;
+}
+.hotspot:hover, .hotspot:focus-visible {
+  background: rgba(255, 214, 120, .14);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 0 60px rgba(255, 200, 90, .45);
+  outline: none;
+}
+.hotspot-label {
+  padding: .45em 1.1em; border-radius: 999px; background: rgba(20, 14, 10, .78); color: #fff;
+  font: 600 clamp(.85rem, 1.1vw, 1.05rem) var(--sans); letter-spacing: .02em;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+}
+.hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label { opacity: 1; transform: none; }
+/* Phones and tablets: no hover, so always show what can be tapped */
+@media (hover: none) {
+  .hotspot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); animation: beckon 2.4s ease-in-out infinite; }
+  .hotspot-label { opacity: 1; transform: none; }
+}
+@keyframes beckon { 50% { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 40px rgba(255, 200, 90, .4); } }
+
+/* The sign above the shop, in the logo's colours */
+.sign {
+  position: absolute; translate: -50% -50%;
+  display: flex; align-items: center; justify-content: center; gap: .35em;
+  padding: .25em .6em; border-radius: .4em;
+  background: #1c1512; border: .06em solid #3a2a20;
+  box-shadow: 0 .15em .4em rgba(0, 0, 0, .45);
+  font-family: "Baloo Da 2", var(--sans); font-weight: 800; line-height: 1;
+}
+.sign img { height: 1.3em; width: 1.3em; border-radius: 50%; }
+.sign .bn { color: #e8461e; font-size: 1.15em; -webkit-text-stroke: .02em #2a0d05; }
+.sign .en { color: #f7cf1a; font-size: .7em; align-self: flex-end; padding-bottom: .25em; }
+.sign.lit .bn { animation: flicker-on 1.8s ease-out .6s both; text-shadow: 0 0 .08em #fff2c8, 0 0 .25em #ff6a2b, 0 0 .6em #ff3d00, 0 0 1.2em rgba(255, 61, 0, .6); }
+.sign.lit .en { animation: flicker-on 1.8s ease-out 1s both; text-shadow: 0 0 .08em #fffbe0, 0 0 .25em #ffd23a, 0 0 .7em rgba(255, 196, 0, .7); }
+.sign.lit { box-shadow: 0 0 1.4em rgba(255, 90, 30, .35), 0 .15em .4em rgba(0, 0, 0, .45); }
+@keyframes flicker-on {
+  0%, 18%, 22%, 40%, 44% { opacity: .25; }
+  20%, 42%, 100% { opacity: 1; }
+}
+
+/* Top bar with plain links */
+.scene-nav {
+  position: fixed; inset: 0 0 auto; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(rgba(0, 0, 0, .45), transparent);
+}
+.scene-brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font: 700 1.3rem var(--serif); text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.scene-brand img { width: 44px; height: 44px; border-radius: 50%; }
+.scene-nav nav { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.4rem); }
+.scene-nav nav a { color: #fff; text-decoration: none; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.scene-nav nav a:hover, .scene-nav nav a[aria-current] { color: #f7cf1a; }
+.mode {
+  font: 600 .9rem var(--sans); padding: .4rem .9rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .35); color: #fff;
+}
+@media (max-width: 520px) { .scene-brand span { display: none; } }
+
+/* Real close-up photo of the wall, behind its content */
+.closeup { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* The wall's content (menu or about) */
+.wall-panel {
+  position: fixed; z-index: 4; inset: 4.5rem 0 1.5rem; margin-inline: auto;
+  width: min(900px, 100% - 2rem); overflow: auto; overscroll-behavior: contain;
+  background: rgba(255, 253, 249, .9); backdrop-filter: blur(6px); color: var(--espresso);
+  border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem; outline: none;
+}
+.wall-panel .back {
+  position: sticky; top: 0; z-index: 1; margin-bottom: .5rem;
+  font: 600 .95rem var(--sans); padding: .5rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--paper); color: var(--espresso);
+}
+.wall-content .container { width: 100%; }
+.wall-content .page-head { padding-top: 1rem; }
+.wall-content .section { padding: 2rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fog, .hotspot, .sign.lit .bn, .sign.lit .en { animation: none; }
+  .cursor-light { display: none; }
+}

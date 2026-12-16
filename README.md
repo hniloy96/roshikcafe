@@ -1,26 +1,34 @@
 # Roshik Cafe website
 
-Simple static site for **roshikcafe.com**: plain HTML + CSS, no build step.
+**roshikcafe.com**: the home page is an interactive storefront (Vite + React + Framer Motion).
+Click the left wall for the Menu and the right wall for About Us. Menu and About also exist as plain pages.
 
 ```
-index.html   Home
-menu.html    Menu
-about.html   About Us + map
-css/style.css
-images/      photos and logo (see images/README.md)
-CNAME        custom domain for GitHub Pages
+index.html             entry for the storefront scene
+src/App.jsx            the scene: fog, parallax, day/night, glowing sign, wall zoom
+src/scene.config.js    scene images, sign and wall positions: swap art here
+src/scene.css          scene styles
+public/menu.html       Menu (plain page; its <main> is also shown on the left wall)
+public/about.html      About Us + map (also shown on the right wall)
+public/css/style.css   shared page styles
+public/images/         photos and logo
+public/CNAME           custom domain
 ```
 
-## Preview locally
-Open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
+## Run locally
+```
+npm install
+npm run dev
+```
+Then open the address it prints (usually http://localhost:5173).
 
 ## Placeholders to fill in
-Search for `[` in the HTML files: address, hours, phone, tagline, story, menu items and prices.
-Image slots are the striped boxes (`<div class="img-slot">`); swap each for an `<img>` once photos are in `images/`.
-The map on About Us uses a search for "Roshik Cafe"; replace its `src` with the real Google Maps embed link.
+Search `public/*.html` for `[`: address, hours, phone, story, menu items and prices.
+The map on About Us searches for "Roshik Cafe"; replace its `src` with the real Google Maps embed link.
 
 ## Hosting (GitHub Pages)
-1. Repo Settings > Pages > Source: deploy from branch `main`, folder `/ (root)`.
+Pushing to `main` builds the site and deploys `dist/` (`.github/workflows/deploy.yml`).
+1. Repo Settings > Pages > Source: **GitHub Actions**.
 2. At the domain registrar, point `roshikcafe.com` to GitHub Pages:
    A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
    and a CNAME for `www` to `<username>.github.io`.
