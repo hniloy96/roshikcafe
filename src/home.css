@@ -246,13 +246,13 @@ body.scene-page { margin: 0; }
 
 /* phones: thumb-sized nav, room for the notch, a soft fade so text doesn't run under the nav, sticker clear of the theme button */
 @media (pointer: coarse) {
+  .site-nav { padding: .25rem; }
   .site-nav a { padding: .55rem .9rem; min-height: 44px; display: inline-flex; align-items: center; }
+  .theme-toggle { width: 54px; height: 54px; } /* same height as the nav pill so they line up */
 }
 @media (max-width: 640px) {
   .site-nav { left: max(.75rem, env(safe-area-inset-left)); }
   .theme-toggle { top: max(1rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); }
-  main.page::before { content: ''; position: fixed; inset: 0 0 auto; height: calc(5.5rem + env(safe-area-inset-top)); z-index: 15; pointer-events: none;
-    background: linear-gradient(rgba(10, 6, 3, .55), transparent); }
   .sticker-wrap { top: 7.2rem; right: auto; left: .25rem; }
   .story { font-size: 1.05rem; line-height: 1.85; }
   .about-card { padding: 1.2rem 1.1rem; }
@@ -283,7 +283,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } .visit .map iframe { height: 250px; } }
 
 /* phones: never show white behind the page, even when the browser bars slide away */
-html, body { background: #1a0a04; overscroll-behavior: none; }
+html, body { background: #352921; overscroll-behavior: none; }
+html:has(.day) , html:has(.day) body { background: #79695e; }
 .home { height: 100vh; height: 100lvh; inset: 0 0 auto; }
 .scene { --w: max(100vw, calc(100lvh * var(--aspect))); }
 
@@ -306,7 +307,10 @@ html, body { background: #1a0a04; overscroll-behavior: none; }
   .poster h3 span { font-size: 1.6rem; }
   .poster li { font-size: .9rem; gap: .4rem; }
   .poster li em { font-size: .66rem; margin-left: .3rem; }
-  .polaroid-wrap { width: 92px; top: -70px; }
+  .polaroid-wrap { width: 96px; top: -44px; }
+  .polaroid-wrap.right { right: -4px; }
+  .combo-photo { top: -28px; right: 0; width: 90px; }
+  .combos-head { padding-bottom: 1.2rem; }
   .polaroid figcaption { font-size: .8rem; white-space: nowrap; }
   .combos { width: 88%; margin-inline: auto; }
   .site-nav { transition: translate .35s ease, opacity .35s; }
