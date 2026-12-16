@@ -51,7 +51,7 @@ function Float({ mx, my, depth, tilt = 0, as = 'div', className, style, children
   const x = useTransform(mx, (v) => v * depth), y = useTransform(my, (v) => v * depth * 0.6)
   const rotateY = useTransform(mx, (v) => v * tilt), rotateX = useTransform(my, (v) => -v * tilt)
   const M = motion[as]
-  return <M className={className} style={{ ...style, x, y, rotateX, rotateY }} {...rest}>{children}</M>
+  return <M className={className} style={{ ...style, x, y, rotateX, rotateY, willChange: 'transform' }} {...rest}>{children}</M>
 }
 
 // a taped-on polaroid photo that floats a little further forward than its poster

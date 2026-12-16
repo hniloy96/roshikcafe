@@ -7,5 +7,5 @@ over the file with the same name (800×800 WebP or JPG renamed to match is fine)
 |---|---|---|---|
 | cha.webp | https://unsplash.com/photos/TlFf1kJm_zU | Dilpreet Singh | Unsplash License |
 | snacks.webp | https://unsplash.com/photos/8T9AVksyt7s | kabir cheema | Unsplash License |
-| pitha.webp | https://www.pexels.com/photo/close-up-of-food-in-basket-and-coffee-behind-7936011/ | Saveurs Secretes | Pexels License |
-| combo.webp | https://unsplash.com/photos/8IzWIjcrxLo | Nishaan ahmed | Unsplash License |
+| pitha.webp | https://commons.wikimedia.org/wiki/File:Patishapta_with_kheer_-_Berhampore_01.jpg (cropped to a square) | Random4556, Wikimedia Commons | CC BY-SA 4.0 (credit required; the cropped copy stays CC BY-SA 4.0) |
+| combo.webp | https://unsplash.com/photos/YNfDiSsuU_E | Takashi Yamada | Unsplash License |

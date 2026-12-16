@@ -99,8 +99,8 @@ body.scene-page { margin: 0; }
 
 .posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; }
 .poster { scroll-margin-top: 4.5rem; padding: 1.3rem 1.4rem 1.1rem; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 6px 0 var(--ink);
-  rotate: var(--tilt); transition: rotate .3s, translate .3s, scale .3s, box-shadow .3s; color: #fff; }
-.poster:hover { rotate: 0deg; translate: 0 -4px; scale: 1.05; box-shadow: 7px 10px 0 var(--ink); }
+  rotate: var(--tilt); transition: rotate .35s ease-out, translate .35s ease-out, scale .35s ease-out, box-shadow .35s; will-change: transform; color: #fff; }
+.poster-wrap:hover:not(:has(.polaroid-wrap:hover)) .poster { rotate: 0deg; translate: 0 -4px; scale: 1.05; box-shadow: 7px 10px 0 var(--ink); }
 .poster.blue { background: repeating-conic-gradient(from 0deg at 50% 0%, #2f7fd0 0 8deg, #3b8de0 8deg 16deg); }
 .poster.purple { background: #6a3fa0; }
 .poster.green { background: #5f8a2c; }
@@ -120,8 +120,8 @@ body.scene-page { margin: 0; }
 .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
 /* combo = tear-off ticket with a perforated stub */
 .ticket { position: relative; padding: 1.1rem 1.2rem 1rem; background: #fff6e2; border: 2.5px solid var(--ink); border-radius: 10px;
-  box-shadow: 4px 5px 0 var(--ink); transition: transform .25s, box-shadow .25s; }
-.ticket:hover { transform: translateY(-4px) rotate(-.8deg); box-shadow: 6px 9px 0 var(--ink); }
+  box-shadow: 4px 5px 0 var(--ink); transition: translate .3s ease-out, rotate .3s ease-out, box-shadow .3s; will-change: transform; }
+.combos > :hover .ticket, .ticket:hover { translate: 0 -4px; rotate: -.8deg; box-shadow: 6px 9px 0 var(--ink); }
 .ticket h4 { margin: 0; font-family: "Baloo Da 2", sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: #c8351a; padding-right: 3.6rem; }
 .ticket p { margin: .15rem 0 0; font-size: .95rem; color: #5b4636; padding-right: 3rem; min-height: 2.6em; line-height: 1.35; }
 .ticket-price { margin-top: .9rem; padding-top: .6rem; border-top: 2px dashed #c9a777; font-size: 1.7rem; color: var(--ink); }
@@ -171,8 +171,8 @@ body.scene-page { margin: 0; }
 .polaroid-wrap { position: absolute; z-index: 2; top: -92px; width: clamp(104px, 11vw, 132px); }
 .polaroid-wrap.right { right: -10px; } .polaroid-wrap.left { left: -10px; }
 .polaroid { margin: 0; padding: 7px 7px 0; background: #fffdf7; border-radius: 3px; rotate: var(--tilt);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: rotate .3s, scale .3s; }
-.polaroid:hover { rotate: 0deg; scale: 1.08; }
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: rotate .35s ease-out, scale .35s ease-out; will-change: transform; }
+.polaroid-wrap:hover .polaroid { rotate: 0deg; scale: 1.08; }
 .polaroid::before { content: ''; position: absolute; top: -9px; left: 50%; width: 46%; height: 18px; translate: -50% 0; rotate: -4deg;
   background: rgba(247, 207, 26, .75); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
