@@ -99,8 +99,8 @@ body.scene-page { margin: 0; }
 
 .posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; }
 .poster { scroll-margin-top: 4.5rem; padding: 1.3rem 1.4rem 1.1rem; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 6px 0 var(--ink);
-  rotate: var(--tilt); transition: rotate .3s, translate .3s, box-shadow .3s; color: #fff; }
-.poster:hover { rotate: 0deg; translate: 0 -4px; box-shadow: 7px 10px 0 var(--ink); }
+  rotate: var(--tilt); transition: rotate .3s, translate .3s, scale .3s, box-shadow .3s; color: #fff; }
+.poster:hover { rotate: 0deg; translate: 0 -4px; scale: 1.05; box-shadow: 7px 10px 0 var(--ink); }
 .poster.blue { background: repeating-conic-gradient(from 0deg at 50% 0%, #2f7fd0 0 8deg, #3b8de0 8deg 16deg); }
 .poster.purple { background: #6a3fa0; }
 .poster.green { background: #5f8a2c; }
@@ -146,9 +146,6 @@ body.scene-page { margin: 0; }
 /* vines: thin line-art in café green, drawn in when the menu arrives */
 .posters { position: relative; }
 .vine { position: absolute; pointer-events: none; overflow: visible; }
-.vine-stem { fill: none; stroke: #4f7a2a; stroke-width: 2.2; stroke-linecap: round; }
-.vine-leaf { fill: #7fae45; stroke: #3f6a20; stroke-width: 1.2; stroke-linejoin: round; }
-.night .vine-stem { stroke: #8cc152; } .night .vine-leaf { fill: #6a9c3a; stroke: #a5d36a; }
 .vine-head { top: 50%; width: clamp(110px, 22vw, 230px); translate: 0 -60%; }
 .vine-head.left { right: calc(50% + clamp(90px, 16vw, 170px)); }
 .vine-head.right { left: calc(50% + clamp(90px, 16vw, 170px)); scale: -1 1; }
@@ -166,15 +163,6 @@ body.scene-page { margin: 0; }
 .site-nav a:focus-visible { outline: 2px solid #f7cf1a; outline-offset: 2px; }
 @media (max-width: 480px) { .site-nav a { padding: .35rem .7rem; font-size: .85rem; } }
 
-/* About placeholder */
-.about { width: min(820px, 100% - 2rem); margin: 0 auto 8rem; padding: 2rem clamp(1.2rem, 4vw, 2.5rem); scroll-margin-top: 4.5rem;
-  background: #fff6e2; color: #2a1a10; border: 3px solid #1a0a04; border-radius: 14px; box-shadow: 6px 7px 0 #1a0a04; font-family: "Baloo Da 2", sans-serif; }
-.about h2 { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 0 0 1rem; }
-.about h2 span { font: 700 clamp(2.2rem, 6vw, 3rem) Atma, sans-serif; color: #ec4a1c; }
-.about h2 small { font: 800 1rem "Baloo Da 2", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a5226; }
-.about dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.about dt { font-weight: 800; color: #8a5226; } .about dd { margin: 0; }
-.map-slot { display: grid; place-items: center; height: 220px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; }
 #menu { scroll-margin-top: 4rem; }
 
 /* polaroid stand-in photos, taped to the posters */
@@ -193,3 +181,63 @@ body.scene-page { margin: 0; }
 .combo-photo { top: -10px; right: max(0px, 12%); }
 @media (max-width: 640px) { .combo-photo { right: 0; width: 96px; } }
 @media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }
+
+/* vines, refined: tapered look from a solid stem plus hairline tendrils; leaves two-tone with a vein */
+.vine-stem { fill: none; stroke: #3f6a22; stroke-width: 2; stroke-linecap: round; }
+.vine-tendril { fill: none; stroke: #5d8a33; stroke-width: 1.1; stroke-linecap: round; }
+.vine-leaf { fill: #5f9134; }
+.vine-leaf.light { fill: #86b450; }
+.vine-vein { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: .8; stroke-linecap: round; }
+.night .vine-stem { stroke: #7fb04a; } .night .vine-tendril { stroke: #93c35c; }
+.night .vine-leaf { fill: #6c9f3d; } .night .vine-leaf.light { fill: #9acb62; }
+.sway { transform-box: fill-box; transform-origin: 0% 50%; animation: sway 5s ease-in-out var(--d) infinite alternate; }
+@keyframes sway { from { rotate: -5deg; } to { rotate: 5deg; } }
+@media (prefers-reduced-motion: reduce) { .sway { animation: none; } }
+
+/* posters: the long নাশতা on the left, চা and শীতের পিঠা stacked on the right */
+@media (min-width: 900px) {
+  .posters { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: "snacks cha" "snacks pitha"; column-gap: 3.5rem; width: min(900px, 100%); margin-inline: auto; }
+  .pw-snacks { grid-area: snacks; align-self: center; }
+  .pw-cha { grid-area: cha; } .pw-pitha { grid-area: pitha; margin-left: 1.5rem; }
+}
+
+/* About: plenty of room after the menu, then a photo collage beside Julia's words */
+.about { display: grid; grid-template-columns: minmax(260px, 1fr) 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: start;
+  width: min(1100px, 100% - 2rem); margin: 40vh auto 10rem; padding-top: 4rem; scroll-margin-top: 1rem; }
+.about-collage { position: relative; height: clamp(440px, 48vw, 560px); position: sticky; top: 6rem; }
+.clayer { position: absolute; }
+.clayer-photo { left: 8%; top: 6%; width: 74%; z-index: 2; }
+.polaroid.big { --tilt: -4deg; padding: 12px 12px 0; }
+.polaroid.big figcaption { font-size: 1.25rem; padding: .5rem 0 .7rem; }
+.polaroid.big::before { width: 36%; height: 24px; top: -12px; }
+.clayer-note { right: -2%; top: -4%; z-index: 3; rotate: 8deg; }
+.clayer-note span { display: block; padding: 1.1rem 1rem .9rem; width: 9.5rem; background: #fff4a8; color: #3b2a20; font: 700 1.05rem/1.25 Atma, sans-serif; text-align: center;
+  box-shadow: 0 8px 16px rgba(0,0,0,.3); }
+.clayer-note span::before { content: ''; display: block; width: 14px; height: 14px; margin: -.6rem auto .5rem; border-radius: 50%; background: #e14b2a; box-shadow: inset -2px -2px 0 rgba(0,0,0,.25); }
+.clayer-leaf { left: -4%; bottom: 14%; width: 26%; z-index: 3; rotate: -28deg; }
+.clayer-glass { right: 4%; bottom: 2%; width: 24%; z-index: 4; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.clayer-badge { left: 0; top: -3%; width: 22%; z-index: 4; rotate: -12deg; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.clayer-badge img { width: 100%; height: auto; }
+.clayer-tealeaves { inset: 10% 0 0 10%; z-index: 0; }
+.clayer-tealeaves i { position: absolute; width: 9px; height: 5px; border-radius: 50%; background: #4a2c16; opacity: .7;
+  left: calc(var(--i) * 9.5%); top: calc(70% + sin(var(--i) * 1.7rad) * 22%); rotate: calc(var(--i) * 47deg); }
+.c-leaf { fill: #5f9134; stroke: #3f6a22; stroke-width: 1.2; } .c-vein { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1.2; }
+.c-glass { fill: rgba(220, 235, 240, .25); stroke: #7d878c; stroke-width: 2.2; stroke-linejoin: round; } .c-flute { stroke: #7d878c; stroke-width: 1; opacity: .5; }
+.c-steam { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 2.4; stroke-linecap: round; animation: steamup 2.2s ease-in-out infinite; }
+@keyframes steamup { 0%, 100% { opacity: .3; translate: 0 3px; } 50% { opacity: .9; translate: 0 -3px; } }
+
+.about-card { padding: clamp(1.4rem, 3vw, 2.4rem); background: #fff6e2; color: #2a1a10; border: 3px solid #1a0a04; border-radius: 14px; box-shadow: 6px 7px 0 #1a0a04; }
+.night .about-card { background: #fbf0d8; }
+.about-card h2 { margin: 0 0 1.2rem; font: 700 clamp(2.4rem, 6vw, 3.4rem) Atma, sans-serif; line-height: 1; color: #ec4a1c; }
+.story { font: 500 1.08rem/1.9 "Baloo Da 2", sans-serif; }
+.story p { margin: 0 0 1rem; }
+.story .lead { font: 700 1.35rem/1.6 Atma, "Baloo Da 2", sans-serif; color: #8a5226; }
+.story .signature { text-align: right; font: 700 1.25rem Atma, sans-serif; color: #c8351a; margin-top: 1.4rem; }
+.map { margin-top: 1.6rem; }
+.map iframe { width: 100%; height: 260px; border: 2px solid #1a0a04; border-radius: 10px; }
+.map a { display: inline-block; margin-top: .6rem; font-weight: 700; color: #c8351a; }
+.map-slot { display: grid; place-items: center; height: 200px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; font-weight: 600; }
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; margin-top: 30vh; }
+  .about-collage { position: relative; top: 0; height: clamp(380px, 110vw, 520px); }
+}

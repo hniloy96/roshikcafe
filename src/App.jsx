@@ -185,7 +185,7 @@ export default function App() {
           </motion.span>
         </motion.h1>
         <Menu mx={mx} my={my} />
-        <About />
+        <About mx={mx} my={my} />
       </main>
     )}
 
