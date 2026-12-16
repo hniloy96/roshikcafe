@@ -15,9 +15,9 @@ const mix = (a, b, t) => a + (b - a) * t
 const rot = (x, y, deg) => { const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r); return [x * c - y * s, x * s + y * c] }
 
 // one glass: where it is, its tilt, how full, and where its tea surface sits
-function glassAt(i, lifted, level) {
+function glassAt(i, lifted, level, tilt = 0) {
   const dir = i === 0 ? 1 : -1 // left glass tips right, right glass tips left
-  const x = mix(REST[i].x, LIFT[i].x, lifted), y = mix(REST[i].y, LIFT[i].y, lifted), r = dir * TILT * lifted
+  const x = mix(REST[i].x, LIFT[i].x, lifted), y = mix(REST[i].y, LIFT[i].y, lifted), r = dir * TILT * lifted + tilt
   const [lx, ly] = rot(dir * 35, -45, r) // the lip corner that ends up lowest
   const lip = [x + lx, y + ly]
   const surf = mix(y + 45 - 90 * level, lip[1] - 38 * (level / FULL), lifted)
@@ -51,7 +51,9 @@ export default function ChaLoader({ pct, onDone }) {
   const flow = done.current ? 1 : ease((u - UP) / (POUR - UP - DOWN))
   const g = []
   g[src] = glassAt(src, lifted, FULL * (1 - flow))
-  g[dst] = glassAt(dst, 0, FULL * flow)
+  // the catching glass is held by hand: tipped ~12° toward the stream, with a small wobble (the tea stays level: it is clipped, not rotated)
+  const catchTilt = (src === 0 ? -1 : 1) * lifted * (12 + 2 * Math.sin(t * 13))
+  g[dst] = glassAt(dst, 0, FULL * flow, catchTilt)
   const pouring = !done.current && flow > 0.02 && flow < 0.98
   const S = g[src], D = g[dst]
   const landX = D.x + (src === 0 ? -8 : 8)
