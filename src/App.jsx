@@ -185,6 +185,10 @@ export default function App() {
           </motion.span>
         </motion.h1>
         <Menu mx={mx} my={my} />
+        <motion.p className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
+          viewport={{ once: true, margin: '-15% 0px' }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+          মজার মজার সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span>
+        </motion.p>
         <About mx={mx} my={my} />
       </main>
     )}
