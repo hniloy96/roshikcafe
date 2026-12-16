@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
 
 // Where the map points. Put the café's address or a Google Maps place name here; empty shows a placeholder.
-export const MAP_PLACE = ''
+export const MAP_PLACE = '23.829250,90.417639' // 23°49'45.3"N 90°25'03.5"E
 
 // Julia's words, exactly as written. One string per paragraph.
 const STORY = [
@@ -78,8 +78,8 @@ export default function About({ mx, my }) {
         <div className="map">
           {MAP_PLACE ? (
             <>
-              <iframe title="Roshik Cafe on the map" src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_PLACE)}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
+              <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_PLACE)}`} target="_blank" rel="noreferrer">📍 Open in Google Maps</a>
             </>
           ) : (
             <div className="map-slot">Map coming soon</div>
