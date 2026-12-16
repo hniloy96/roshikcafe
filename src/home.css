@@ -1,7 +1,7 @@
 /* Home page intro. Shared page styles (fonts, colours) come from public/css/style.css. */
 body.scene-page { margin: 0; }
 
-.home { position: fixed; inset: 0; overflow: hidden; background: transparent; }
+.home { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: transparent; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Covers the screen at the image's shape, so the sign's % position lines up with the picture. */
