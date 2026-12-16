@@ -3,6 +3,12 @@ import { motion, useReducedMotion, useTransform } from 'framer-motion'
 // Where the map points. Put the café's address or a Google Maps place name here; empty shows a placeholder.
 // The address shown above the map (placeholder for now).
 export const ADDRESS = 'House: 19 Road: 3, Dhaka 1229, Bangladesh'
+// Opening hours, top to bottom as shown.
+export const HOURS = [
+  ['Saturday', '12.30 PM – 11.30 PM'], ['Sunday', '12.30 PM – 11.30 PM'], ['Monday', '12.30 PM – 11.30 PM'],
+  ['Tuesday', '12.30 PM – 11.30 PM'], ['Wednesday', '12.30 PM – 11.30 PM'], ['Thursday', '12.30 PM – 11.30 PM'],
+  ['Friday', '3.30 PM – 12.00 AM'],
+]
 export const MAP_PLACE = '23.829250,90.417639' // 23°49'45.3"N 90°25'03.5"E
 
 // Julia's words, exactly as written. One string per paragraph.
@@ -47,8 +53,19 @@ const Leaf = () => (
 
 export default function About({ mx, my }) {
   const reduce = useReducedMotion()
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Dhaka' })
   return (
+    <>
     <section id="about" className="about" aria-labelledby="about-title">
+      <motion.div className="about-card"
+        initial={{ opacity: 0, y: reduce ? 0 : 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-10% 0px' }}
+        transition={{ duration: reduce ? 0 : 0.7, ease: [0.2, 0.7, 0.2, 1] }}>
+        <h2 id="about-title">About Us</h2>
+        <div className="story" lang="bn">
+          {STORY.map((p, i) => <p key={i} className={i === 1 ? 'lead' : undefined}>{p}</p>)}
+          <p className="signature">{SIGNATURE}</p>
+        </div>
+      </motion.div>
       <div className="about-collage">
         <Layer mx={mx} my={my} depth={-10} name="tealeaves">
           {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
@@ -69,26 +86,36 @@ export default function About({ mx, my }) {
         </Layer>
       </div>
 
-      <motion.div className="about-card"
-        initial={{ opacity: 0, y: reduce ? 0 : 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ duration: reduce ? 0 : 0.7, ease: [0.2, 0.7, 0.2, 1] }}>
-        <h2 id="about-title">About Us</h2>
-        <div className="story" lang="bn">
-          {STORY.map((p, i) => <p key={i} className={i === 1 ? 'lead' : undefined}>{p}</p>)}
-          <p className="signature">{SIGNATURE}</p>
-        </div>
-        <div className="map">
-          <p className="address"><span aria-hidden="true">📍</span> {ADDRESS}</p>
-          {MAP_PLACE ? (
-            <>
-              <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_PLACE)}`} target="_blank" rel="noreferrer">📍 Open in Google Maps</a>
-            </>
-          ) : (
-            <div className="map-slot">Map coming soon</div>
-          )}
-        </div>
-      </motion.div>
     </section>
+
+    <motion.section id="visit" className="visit" aria-labelledby="visit-title"
+      initial={{ opacity: 0, y: reduce ? 0 : 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ duration: reduce ? 0 : 0.7, ease: [0.2, 0.7, 0.2, 1] }}>
+      <h2 id="visit-title">Come Visit Us</h2>
+      <div className="visit-grid">
+        <div>
+          <p className="address"><span aria-hidden="true">📍</span> {ADDRESS}</p>
+          <h3>Opening Hours</h3>
+          <table className="hours">
+            <tbody>
+              {HOURS.map(([day, time]) => (
+                <tr key={day} className={day === today ? 'today' : undefined}><th scope="row">{day}</th><td>{time}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+          <div className="map">
+            {MAP_PLACE ? (
+              <>
+                <iframe title="Roshik Cafe on the map" src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_PLACE)}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_PLACE)}`} target="_blank" rel="noreferrer">📍 Open in Google Maps</a>
+              </>
+            ) : (
+              <div className="map-slot">Map coming soon</div>
+            )}
+          </div>
+        </div>
+    </motion.section>
+    </>
   )
 }

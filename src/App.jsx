@@ -93,11 +93,12 @@ export default function App() {
   const titleFade = useTransform(scrollY, [0, 400], [1, 0])
 
   // springy -1..1 values that the layers follow at different depths: the mouse on computers, the phone's tilt on phones
-  const mx = useSpring(0, { stiffness: 60, damping: 18 }), my = useSpring(0, { stiffness: 60, damping: 18 })
+  const mx = useSpring(0, { stiffness: 45, damping: 22 }), my = useSpring(0, { stiffness: 45, damping: 22 })
+  const SX = 0.38, SY = 0.5 // how far things move: kept small, sideways smallest
   useEffect(() => {
     if (reduce) return
     if (matchMedia('(pointer: fine)').matches) {
-      const move = (e) => { mx.set((e.clientX / innerWidth) * 2 - 1); my.set((e.clientY / innerHeight) * 2 - 1) }
+      const move = (e) => { mx.set(((e.clientX / innerWidth) * 2 - 1) * SX); my.set(((e.clientY / innerHeight) * 2 - 1) * SY) }
       addEventListener('pointermove', move)
       return () => removeEventListener('pointermove', move)
     }
@@ -108,7 +109,7 @@ export default function App() {
       if (e.beta == null) return
       base ??= { b: e.beta, g: e.gamma }
       base.b += (e.beta - base.b) * 0.01; base.g += (e.gamma - base.g) * 0.01 // slowly re-centre if they change how they hold it
-      mx.set(clamp((e.gamma - base.g) / 20)); my.set(clamp((e.beta - base.b) / 20))
+      mx.set(clamp((e.gamma - base.g) / 25) * SX); my.set(clamp((e.beta - base.b) / 25) * SY)
     }
     addEventListener('deviceorientation', tilt) // Android sends tilt straight away
     // iPhones only send it after a tap and a yes, so ask on the first tap
@@ -121,7 +122,7 @@ export default function App() {
   const titleRY = useTransform(mx, (v) => v * 8), titleRX = useTransform(my, (v) => v * -6)
 
   // top-left nav: smooth scroll to each part, highlight the one on screen
-  const NAV = [['home', 'Home'], ['menu', 'Menu'], ['about', 'About Us']]
+  const NAV = [['home', 'Home'], ['menu', 'Menu'], ['about', 'About Us'], ['visit', 'Visit']]
   const [active, setActive] = useState('home')
   useEffect(() => {
     if (phase !== 'title') return

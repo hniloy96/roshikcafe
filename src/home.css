@@ -196,15 +196,14 @@ body.scene-page { margin: 0; }
 
 /* posters: the long নাশতা on the left, চা and শীতের পিঠা stacked on the right */
 @media (min-width: 900px) {
-  .posters { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: "snacks cha" "snacks pitha"; column-gap: 3.5rem; width: min(900px, 100%); margin-inline: auto; }
+  .posters { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: "snacks cha" "snacks pitha"; column-gap: 2.5rem; width: min(760px, 100%); margin-inline: auto; }
   .pw-snacks { grid-area: snacks; align-self: center; }
   .pw-cha { grid-area: cha; } .pw-pitha { grid-area: pitha; margin-left: 1.5rem; }
 }
 
 /* About: plenty of room after the menu, then a photo collage beside Julia's words */
-.about { display: grid; grid-template-columns: minmax(260px, 1fr) 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: start;
-  width: min(1100px, 100% - 2rem); margin: 0 auto 10rem; padding-top: 4rem; scroll-margin-top: 1rem; }
-.about-collage { position: relative; height: clamp(440px, 48vw, 560px); position: sticky; top: 6rem; }
+.about { width: min(780px, 100% - 2rem); margin: 0 auto 6rem; padding-top: 4rem; scroll-margin-top: 1rem; }
+.about-collage { position: relative; width: min(520px, 100%); height: clamp(420px, 95vw, 600px); margin: 5rem auto 0; }
 .clayer { position: absolute; }
 .clayer-photo { left: 8%; top: 6%; width: 74%; z-index: 2; }
 .polaroid.big { --tilt: -4deg; padding: 12px 12px 0; }
@@ -238,10 +237,6 @@ body.scene-page { margin: 0; }
 .map a { display: inline-block; margin-top: .8rem; padding: .55rem 1.1rem; border: 2.5px solid #1a0a04; border-radius: 999px; background: #f7cf1a; color: #1a0a04; font-weight: 800; text-decoration: none; box-shadow: 3px 4px 0 #1a0a04; transition: translate .2s, box-shadow .2s; }
 .map a:hover { translate: 0 -2px; box-shadow: 4px 6px 0 #1a0a04; }
 .map-slot { display: grid; place-items: center; height: 200px; border-radius: 10px; border: 2px dashed #c9a777; color: #8a5226; font-weight: 600; }
-@media (max-width: 860px) {
-  .about { grid-template-columns: 1fr; }
-  .about-collage { position: relative; top: 0; height: clamp(380px, 110vw, 520px); }
-}
 
 /* teaser between the menu and About */
 .teaser { width: min(760px, 100% - 2rem); margin: 22vh auto 22vh; padding: 1.4rem 1.8rem; text-align: center;
@@ -263,3 +258,26 @@ body.scene-page { margin: 0; }
   .about-card { padding: 1.2rem 1.1rem; }
   .map iframe { height: 230px; }
 }
+
+html, body { overflow-x: clip; }
+.posters { width: min(760px, 100%); margin-inline: auto; }
+.poster { padding: 1.05rem 1.15rem .9rem; }
+.poster h3 span { font-size: 1.8rem; }
+.poster li { font-size: .98rem; padding: .22rem 0; }
+.polaroid-wrap { width: clamp(96px, 9vw, 116px); top: -80px; }
+.poster h3 { padding-right: 5.5rem; }
+@media (max-width: 899px) { .posters { width: min(440px, 100%); } }
+
+/* Come Visit Us */
+.visit { width: min(980px, 100% - 2rem); margin: 0 auto 10rem; padding: clamp(1.4rem, 3vw, 2.4rem); scroll-margin-top: 1rem;
+  background: #fff6e2; color: #2a1a10; border: 3px solid #1a0a04; border-radius: 14px; box-shadow: 6px 7px 0 #1a0a04; }
+.visit h2 { margin: 0 0 1.2rem; font: 700 clamp(2.2rem, 6vw, 3.2rem) Atma, sans-serif; line-height: 1; color: #ec4a1c; }
+.visit h3 { margin: 1.4rem 0 .6rem; font: 700 1.4rem Atma, sans-serif; color: #8a5226; }
+.visit-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: start; }
+.visit .map { margin-top: 0; }
+.visit .map iframe { height: 330px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.hours th, .hours td { padding: .45rem .6rem; border-bottom: 1.5px dashed #d9bf94; text-align: left; }
+.hours th { font-weight: 700; } .hours td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hours tr.today { background: #f7cf1a; } .hours tr.today th::after { content: ' · today'; font-weight: 600; font-size: .85em; }
+@media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } .visit .map iframe { height: 250px; } }
