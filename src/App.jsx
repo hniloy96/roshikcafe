@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import ChaLoader from './ChaLoader.jsx'
 import Menu from './Menu.jsx'
-import * as sound from './sound.js'
 import './home.css'
 
 const IMG = {
@@ -77,18 +76,7 @@ export default function App() {
   const pct = useLoad(firstSrc)
   const [phase, setPhase] = useState('loading')
   const [poured, setPoured] = useState(false)
-  // "tap to enter" unlocks sound (browsers block audio until a tap or key press)
-  const [entered, setEntered] = useState(sound.SOUND.gate !== 'tap')
-  const [muted, setMuted] = useState(() => localStorage.getItem('muted') ? localStorage.getItem('muted') === '1' : sound.SOUND.gate === 'muted')
-  const ready = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before anything else
-  const loaded = ready && entered
-  const enter = () => { if (!muted) sound.unlock(); setEntered(true) }
-  const toggleMute = () => {
-    const m = !muted
-    setMuted(m); localStorage.setItem('muted', m ? '1' : '0')
-    if (!m) sound.unlock().then(() => { sound.setMuted(false); if (after('sign')) { sound.ambience(night ? 'night' : 'day'); sound.music() } })
-    else sound.setMuted(true)
-  }
+  const loaded = pct >= 100 && (poured || reduce) // the chai pull finishes its last pour before the intro starts
 
   useEffect(() => {
     if (!loaded) return
@@ -97,21 +85,6 @@ export default function App() {
     const timers = [at('sign', T.sign), at('reveal', T.reveal), at('title', T.title)]
     return () => timers.forEach(clearTimeout)
   }, [loaded, reduce])
-
-  // sounds follow the intro: the tube flickers on with the sign (night), then ambience, then music
-  useEffect(() => {
-    if (phase === 'sign' && night) sound.signOn()
-    if (phase === 'reveal') sound.ambience(night ? 'night' : 'day')
-    if (phase === 'title') sound.music()
-  }, [phase])
-  const firstNight = useRef(night)
-  useEffect(() => { // theme switch: crossfade ambience, and the sign buzzes on again at night
-    if (firstNight.current === night) return
-    firstNight.current = null
-    sound.ambience(night ? 'night' : 'day')
-    if (night) sound.signOn()
-  }, [night])
-  useEffect(() => { sound.setMuted(muted) }, [muted])
 
   // the page only scrolls once the intro is done; the title drifts up and fades as you scroll
   useEffect(() => { document.body.style.overflow = phase === 'title' ? '' : 'hidden' }, [phase])
@@ -164,11 +137,6 @@ export default function App() {
         {phase === 'loading' && (
           <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} role="progressbar" aria-label="Loading" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
             <ChaLoader pct={reduce ? 100 : pct} onDone={() => setPoured(true)} />
-            {ready && !entered && (
-              <motion.button className="enter" onClick={enter} autoFocus initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                Tap to enter
-              </motion.button>
-            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -209,15 +177,6 @@ export default function App() {
         </motion.button>
       )}
 
-      {titled && (
-        <motion.button className="mute" onClick={toggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!muted}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 1 }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
-            {muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />}
-          </svg>
-        </motion.button>
-      )}
     </div>
   )
 }
