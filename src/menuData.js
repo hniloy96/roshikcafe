@@ -1,8 +1,9 @@
-// The menu. Change prices here: everything on the page reads from this file. Prices are in taka.
+// The look of each poster, plus a spare copy of the menu. The menu itself comes from the Roshik admin (see siteData.js);
+// the items and prices here only show if the café's system can't be reached. Prices are in taka. key: the category's number in the admin.
 // photo: a square picture in public/images/food (stand-ins for now, see CREDITS.md there); caption: the note under it.
 export const SECTIONS = [
   {
-    id: 'cha', bn: 'চা', en: 'Cha & Coffee', tone: 'blue', photo: '/images/food/cha.webp', caption: 'Cha time!',
+    id: 'cha', key: 1, bn: 'চা', en: 'Cha & Coffee', tone: 'blue', photo: '/images/food/cha.webp', caption: 'Cha time!',
     items: [
       { name: 'Milk Tea', price: 20 },
       { name: 'Lemon Tea', price: 20 },
@@ -15,7 +16,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'snacks', bn: 'নাশতা', en: 'Snacks', tone: 'purple', photo: '/images/food/snacks.webp', caption: 'Crunchy!',
+    id: 'snacks', key: 2, bn: 'নাশতা', en: 'Snacks', tone: 'purple', photo: '/images/food/snacks.webp', caption: 'Crunchy!',
     items: [
       { name: 'Steamed Chicken Momo', qty: '5 pcs', price: 120 },
       { name: 'Aloo Paratha', price: 60 },
@@ -28,7 +29,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'pitha', bn: 'মিষ্টিমুখ', en: 'Sweet Treats', tone: 'green', photo: '/images/food/pitha.webp', caption: 'Sweet treats',
+    id: 'pitha', key: 3, bn: 'মিষ্টিমুখ', en: 'Sweet Treats', tone: 'green', photo: '/images/food/pitha.webp', caption: 'Sweet treats',
     items: [
       { name: 'Nokshi Pitha', price: 40 },
       { name: 'Narkel Puli Pitha', price: 30 },
@@ -36,7 +37,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'drinks', bn: 'ঠান্ডা', en: 'Drinks', tone: 'red', photo: '/images/food/thanda.webp', caption: 'Thanda!',
+    id: 'drinks', key: 4, bn: 'ঠান্ডা', en: 'Drinks', tone: 'red', photo: '/images/food/thanda.webp', caption: 'Thanda!',
     items: [
       { name: 'Water', qty: '500 ml', price: 20 },
       { name: 'Coke', price: '25 / 30' },

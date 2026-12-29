@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'fra
 import ChaLoader from './ChaLoader.jsx'
 import Menu from './Menu.jsx'
 import About from './About.jsx'
+import { useSite } from './siteData.js'
 import './home.css'
 
 const IMG = {
@@ -26,10 +27,6 @@ const PHASES = ['loading', 'sign', 'reveal', 'title']
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 if (location.hash) history.replaceState(null, '', location.pathname + location.search)
 window.scrollTo(0, 0)
-
-// Free-shingara promo on the message sign: shows for one week, then the sign goes back to its usual line by itself.
-const PROMO_END = new Date('2026-12-24T00:00:00+06:00') // end of 23 Dec, Dhaka time
-const promoOn = Date.now() < PROMO_END.getTime()
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -98,6 +95,7 @@ export default function App() {
   // everything plays in full for every visitor, even if their computer is set to "reduce motion"
   const reduce = false
   const [night, toggleNight] = useNight()
+  const { sections, combos, promotions } = useSite() // menu and offers from the admin
   const [phone] = useState(() => matchMedia(PHONE_QUERY).matches) // picked once at load so the intro never swaps pictures midway
   const IMGS = phone ? IMG_PHONE : IMG, SIGNP = phone ? SIGN_PHONE : SIGN
   const [firstSrc] = useState(() => (night ? IMGS.night : IMGS.day).webp) // the loader waits for the first picture only
@@ -241,15 +239,16 @@ export default function App() {
         </motion.h1>
         <motion.div className="teaser" lang="bn" initial={{ opacity: 0, scale: 0.9, rotate: -2 }} whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
           viewport={{ once: true, margin: '-15% 0px' }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
-          {promoOn && (
-            <p className="promo"><span className="promo-tag" lang="en">⚡ LIMITED TIME OFFER! ⚡</span>
-              <span className="promo-en" lang="en">Get a free off-menu item: Shingara!</span>
-              <span className="promo-big">মোমো (৫ পিস) + যেকোনো চা = একটি শিঙাড়া একদম ফ্রি!!! 🥟☕</span>
-              শুধু এই সপ্তাহেই! দেরি না করে আজই চলে আসুন রসিকে! 🔥</p>
-          )}
-          <p>{promoOn ? 'আরো মজার মজার' : 'মজার মজার'} সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span></p>
+          {/* the offers written in the admin; they come and go by their dates */}
+          {promotions.map((p) => (
+            <p className="promo" key={p.id}><span className="promo-tag" lang="en">⚡ LIMITED TIME OFFER! ⚡</span>
+              <span className="promo-en" lang="en">{p.en}</span>
+              <span className="promo-big">{p.bn}</span>
+              {p.details}</p>
+          ))}
+          <p>{promotions.length ? 'আরো মজার মজার' : 'মজার মজার'} সারপ্রাইজ আর ডিল পেতে আমাদের ওয়েবসাইটে চোখ রাখুন <span aria-hidden="true">👀</span></p>
         </motion.div>
-        <Menu mx={mx} my={my} />
+        <Menu mx={mx} my={my} sections={sections} combos={combos} />
         <About mx={mx} my={my} />
         <footer className="site-footer">
           <p>Site built and maintained by Hamim Niloy</p>
