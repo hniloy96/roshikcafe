@@ -31,7 +31,8 @@ export function useSite() {
   const [site, setSite] = useState(FALLBACK)
   useEffect(() => {
     let live = true
-    fetch(API).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => live && setSite(shape(d)))
+    // no-store: Cloudflare tells browsers to keep answers for hours, and a price change should show on the next visit
+    fetch(API, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => live && setSite(shape(d)))
       .catch(() => { /* keep the copy that came with the page */ })
     return () => { live = false }
   }, [])
