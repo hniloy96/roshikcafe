@@ -8,7 +8,8 @@ index.html             entry page
 src/App.jsx            loader, storefront intro, day/night, nav, page layout
 src/ChaLoader.jsx      the chai-pour loading animation
 src/Menu.jsx           menu posters, polaroid photos, combo tickets, vines
-src/menuData.js        menu items, prices and photos: edit the menu here
+src/siteData.js        reads the live menu and promotions from the Roshik admin
+src/menuData.js        poster colours and photos, plus a spare menu for when the admin can't be reached
 src/About.jsx          About Us story, address, opening hours, map
 src/home.css           all styles
 public/images/         storefront photos (day/night, wide and phone), food and about photos, logo
@@ -23,7 +24,7 @@ npm run dev
 Then open the address it prints (usually http://localhost:5173).
 
 ## Placeholders to fill in
-Prices in `src/menuData.js`; address, hours and map spot at the top of `src/About.jsx`.
+Address, hours and map spot at the top of `src/About.jsx`.
 
 ## Hosting (GitHub Pages)
 Pushing to `main` builds the site and deploys `dist/` (`.github/workflows/deploy.yml`).

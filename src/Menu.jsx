@@ -1,5 +1,5 @@
 import { motion, useTransform } from 'framer-motion'
-import { COMBO_PHOTO, COMBOS, NOTES, SECTIONS } from './menuData.js'
+import { COMBO_PHOTO, NOTES } from './menuData.js'
 
 // The menu, styled like the hand-painted signs on the café wall: tilted posters and ticket combos.
 // mx / my: mouse position (-1..1, springy) from App; each layer moves by its own depth for a gentle parallax.
@@ -70,7 +70,8 @@ function Polaroid({ photo, caption, tilt, className, mx, my }) {
 }
 const PHOTO_TILT = [-7, -6, 5]
 
-export default function Menu({ mx, my }) {
+export default function Menu({ mx, my, sections, combos }) {
+  const star = sections[0]?.items[0] // the first item on the menu, on the round sticker
   const reduce = false // the full animation plays for everyone
   const inView = (delay = 0, y = 28) => ({
     initial: { opacity: 0, y: reduce ? 0 : y },
@@ -88,25 +89,25 @@ export default function Menu({ mx, my }) {
           <h2 id="menu-title"><span lang="bn">মেনু</span> <span className="sr-only">Menu</span></h2>
           <p className="tagline">Cha, Adda &amp; Good Food</p>
         </Float>
-        <Float mx={mx} my={my} depth={26} className="sticker-wrap">
+        {star && <Float mx={mx} my={my} depth={26} className="sticker-wrap">
           <motion.div className="sticker" initial={{ scale: reduce ? 1 : 0, rotate: -30 }} whileInView={{ scale: 1, rotate: -12 }}
             viewport={{ once: true }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: reduce ? 0 : 0.3 }}>
-            <small>Milk Tea</small><b>৳{SECTIONS[0].items[0].price}</b>
+            <small>{star.name}</small><b>৳{star.price}</b>
           </motion.div>
-        </Float>
+        </Float>}
       </motion.header>
 
       <div className="posters">
         <Vine kind="side" className="vine-side left" mx={mx} />
         <Vine kind="side" className="vine-side right" mx={mx} />
-        {SECTIONS.map((s, i) => (
+        {sections.map((s, i) => (
           <Float key={s.id} mx={mx} my={my} depth={8 + i * 5} tilt={3} className={`poster-wrap pw-${s.id}`}>
             {s.photo && <Polaroid photo={s.photo} caption={s.caption} tilt={PHOTO_TILT[i % 3]} className="right" mx={mx} my={my} />}
             <motion.article id={s.id} className={`poster ${s.tone}`} style={{ '--tilt': `${TILT[i % TILT.length]}deg` }} {...inView(i * 0.08, 40)}>
               <h3><span lang="bn">{s.bn}</span><small>{s.en}</small></h3>
               <ul>
                 {s.items.map((it) => (
-                  <li key={it.name}>
+                  <li key={it.id ?? it.name}>
                     <span className="name">{it.name}{it.qty && <em>{it.qty}</em>}</span>
                     <span className="dots" aria-hidden="true" />
                     <span className="price"><small>৳</small>{it.price}</span>
@@ -118,18 +119,18 @@ export default function Menu({ mx, my }) {
         ))}
       </div>
 
-      <div className="combos-head">
+      {combos.length > 0 && <div className="combos-head">
         <motion.h3 id="combos" className="combos-title" {...inView()}><span lang="bn">কম্বো</span> <small>Combos</small></motion.h3>
         <Polaroid {...COMBO_PHOTO} tilt={-7} className="combo-photo" mx={mx} my={my} />
-      </div>
+      </div>}
       <div className="combos">
-        {COMBOS.map((c, i) => (
-          <Float key={c.name} mx={mx} my={my} depth={6 + (i % 3) * 4} tilt={2}>
+        {combos.map((c, i) => (
+          <Float key={c.id ?? c.name} mx={mx} my={my} depth={6 + (i % 3) * 4} tilt={2}>
             <motion.article className="ticket" {...inView((i % 3) * 0.07)}>
               <h4>{c.name}</h4>
               <p>{c.what}</p>
               <div className="ticket-price"><small>৳</small>{c.price}</div>
-              <span className="save">Save<br /><b>৳{c.save}</b></span>
+              {c.save > 0 && <span className="save">Save<br /><b>৳{c.save}</b></span>}
             </motion.article>
           </Float>
         ))}
